@@ -262,6 +262,20 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 .go-haut figcaption span{display:block;margin:6px auto 4px;max-width:420px;font:italic 500 15px/1.45 'Playfair Display',Georgia,serif}
 .go-haut figcaption i{font-family:'Pacifico',cursive;font-style:normal;font-size:17px;color:#FFE6A8}
 @media(max-width:860px){.haut{grid-template-columns:1fr;gap:26px}.go-haut{max-width:440px;margin:0 auto;width:100%}.go-haut .cadre-lum{padding:16px}}
+/* souvenirs */
+.depot{background:#fff;border:1px solid #EADBBB;border-radius:20px;padding:22px;margin-bottom:28px;max-width:760px}
+.depot h3{margin:0 0 6px;color:var(--nuit);font-size:21px}
+.depot-grille{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 4px}
+.depot label{display:block;font-weight:600;margin-bottom:6px}
+.depot select,.depot input[type=file]{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #D9C7A3;background:#fff}
+.depot label.coche{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:10px 0 14px}
+@media(max-width:620px){.depot-grille{grid-template-columns:1fr}}
+.galerie{columns:4 220px;column-gap:14px}
+.souv{break-inside:avoid;margin:0 0 14px;background:#fff;padding:8px 8px 6px;border-radius:4px;box-shadow:0 5px 14px rgba(60,30,10,.16);cursor:zoom-in;position:relative}
+.souv img{display:block;width:100%;height:auto;border-radius:2px;background:#EFE3CB;min-height:80px}
+.souv small{display:block;padding-top:6px;color:var(--gris);font-size:13px;text-align:center}
+.souv.video:after{content:"";position:absolute;left:50%;top:calc(50% - 12px);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(20,14,10,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+#loupe iframe{display:block;width:min(86vw,720px);aspect-ratio:16/9;border:0;border-radius:2px;background:#000}
 </style></head><body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <pattern id="p-galon" width="56" height="18" patternUnits="userSpaceOnUse"><rect width="56" height="18" fill="#1B1512"/><path d="M0 1.5h56M0 16.5h56" stroke="#E9A23B"/><path d="M0 9Q4 6 9 9M19 9Q27 5 34.5 9M49.5 9Q53 12 56 9" fill="none" stroke="#6B8F71" stroke-width=".9"/><g fill="#C8553D"><circle cx="14" cy="5.6" r="2.3"/><circle cx="17.2" cy="7.9" r="2.3"/><circle cx="16" cy="11.8" r="2.3"/><circle cx="12" cy="11.8" r="2.3"/><circle cx="10.8" cy="7.9" r="2.3"/><circle cx="42" cy="9" r="1.7"/></g><g fill="#E9A23B"><circle cx="14" cy="9" r="1.6"/><ellipse cx="38.3" cy="9" rx="3.6" ry="1.6" transform="rotate(-22 38.3 9)"/><ellipse cx="45.7" cy="9" rx="3.6" ry="1.6" transform="rotate(22 45.7 9)"/></g></pattern>
@@ -279,7 +293,7 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 </defs></svg>
 
 <header><div class="barre"><img src="img/logo.png" alt="FORMAPELEC">
-<nav id="menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#lieux">Lieux</a><a href="#trombinoscope">Trombinoscope</a><a href="#portrait">Mon portrait</a><a href="#jeux">Jeux</a><a href="#pratique">Infos pratiques</a></nav></div><svg class="fanions" aria-hidden="true" focusable="false"><rect width="100%" height="22" fill="url(#p-fil)"/><rect class="ga" width="100%" height="22" fill="url(#p-ampA)"/><rect class="gb" width="100%" height="22" fill="url(#p-ampB)"/></svg></header>
+<nav id="menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#lieux">Lieux</a><a href="#trombinoscope">Trombinoscope</a><a href="#portrait">Mon portrait</a><a href="#souvenirs">Souvenirs</a><a href="#jeux">Jeux</a><a href="#pratique">Infos pratiques</a></nav></div><svg class="fanions" aria-hidden="true" focusable="false"><rect width="100%" height="22" fill="url(#p-fil)"/><rect class="ga" width="100%" height="22" fill="url(#p-ampA)"/><rect class="gb" width="100%" height="22" fill="url(#p-ampB)"/></svg></header>
 <div class="radio" id="radio"><button id="musique" type="button" aria-pressed="false" aria-label="Lancer la musique"><span class="disque" aria-hidden="true"></span><span class="lib">Musique</span></button><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="titre-piste" id="titre"></span><button id="suiv" type="button" aria-label="Morceau suivant"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2.5v11l8-5.5zM11.5 2.5H14v11h-2.5z" fill="currentColor"/></svg></button></div>
 <audio id="audio" preload="none"></audio>
 
@@ -478,6 +492,28 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
  </div>
 </section>
 
+<section class="vue" id="v-souvenirs">
+ <div class="cadre">
+  <div class="entete"><div><span class="et">Après la fête</span><h2>Souvenirs</h2>
+  <p class="chapo">Les photos et vidéos du séminaire, partagées par les voyageurs. Vous en avez pris ? Ajoutez-les : elles apparaissent ici dans la minute.</p></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-roulotte" x="4" y="32" width="138" height="92"/><use href="#d-guitare" x="140" y="58" width="66" height="66"/><use href="#d-chapeau" x="214" y="56" width="80" height="80"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+  <div class="depot">
+   <h3>Partager mes photos et vidéos</h3>
+   <p class="aide">Limite par personne : <b>10 photos</b> et <b>2 vidéos</b> (30 secondes environ, 20 Mo maximum chacune). Les photos sont allégées automatiquement avant l'envoi.</p>
+   <div class="depot-grille">
+    <div><label for="sQui">Qui êtes-vous ?</label><select id="sQui"><option value="">Choisir mon nom dans la liste…</option></select></div>
+    <div><label for="sFic">Mes fichiers</label><input type="file" id="sFic" accept="image/*,video/*" multiple></div>
+   </div>
+   <p class="aide" id="sReste"></p>
+   <label class="coche"><input type="checkbox" id="sAccord"> J'autorise la publication de ces photos et vidéos sur le site du séminaire, et je m'assure que les personnes qui y figurent sont d'accord.</label>
+   <button class="btn" type="button" id="sEnvoyer" disabled>Envoyer</button>
+   <div class="retour" id="sRetour" aria-live="polite"></div>
+  </div>
+  <div class="filtres" id="sFiltres"><button type="button" class="on" data-f="tout">Tout</button><button type="button" data-f="image">Photos</button><button type="button" data-f="video">Vidéos</button></div>
+  <p class="aide" id="sVide">Aucun souvenir pour l'instant : la galerie se remplira pendant et après la soirée du 17 décembre.</p>
+  <div class="galerie" id="galerie"></div>
+ </div>
+</section>
+
 <section class="vue" id="v-pratique">
  <div class="cadre">
   <div class="entete"><div><span class="et">Dans la valise</span><h2>Infos pratiques</h2></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-caravane" x="2" y="58" width="104" height="69.3"/><rect x="143.1" y="86" width="3.4" height="37" rx="1.2" fill="currentColor"/><use href="#d-cible" x="112" y="22" width="70" height="70"/><use href="#d-chapeau" x="196" y="60" width="72" height="72"/><use href="#d-flechette" x="272" y="84" width="42" height="42"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
@@ -500,7 +536,7 @@ const ENVOI_URL="https://script.google.com/macros/s/AKfycbxJYdbe-s6pZ6D90csvvSL9
 const PHOTOS={"Henri|P": "img/trombi/henri-p.jpg", "Christophe|L": "img/trombi/christophe-l.jpg", "Abdel|A": "img/trombi/abdel-a.jpg", "Arik|E": "img/trombi/arik-e.jpg", "Aurélie|S": "img/trombi/aurelie-s.jpg", "Benoit|V": "img/trombi/benoit-v.jpg", "Céline|H": "img/trombi/celine-h.jpg", "Chris|F": "img/trombi/chris-f.jpg", "Christophe|D": "img/trombi/christophe-d.jpg", "Jacques|B": "img/trombi/jacques-b.jpg", "Daniela|V": "img/trombi/daniela-v.jpg", "David|G": "img/trombi/david-g.jpg", "Emeline|V": "img/trombi/emeline-v.jpg", "Esteban|G": "img/trombi/esteban-g.jpg", "Eva|F": "img/trombi/eva-f.jpg", "Fayçal|M": "img/trombi/faycal-m.jpg", "François|V": "img/trombi/francois-v.jpg", "Cyril|F": "img/trombi/cyril-f.jpg", "Guillaume|D": "img/trombi/guillaume-d.jpg", "Hervé|L": "img/trombi/herve-l.jpg", "Yannick|G": "img/trombi/yannick-g.jpg", "Jean-Baptiste|B": "img/trombi/jean-baptiste-b.jpg", "Jean-Philippe|C": "img/trombi/jean-philippe-c.jpg", "Lucas|R": "img/trombi/lucas-r.jpg", "Ludovic|G": "img/trombi/ludovic-g.jpg", "Mathilde|B": "img/trombi/mathilde-b.jpg", "Maxime|M": "img/trombi/maxime-m.jpg", "Frédéric|B": "img/trombi/frederic-b.jpg", "Muriel|B": "img/trombi/muriel-b.jpg", "Patrick|G": "img/trombi/patrick-g.jpg", "Pauline|M": "img/trombi/pauline-m.jpg", "Quentin|R": "img/trombi/quentin-r.jpg", "Sylviane|H": "img/trombi/sylviane-h.jpg", "Taïeb|A": "img/trombi/taieb-a.jpg", "Vijitha|C": "img/trombi/vijitha-c.jpg"};
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
- const vues=['accueil','programme','lieux','trombinoscope','portrait','jeux','pratique'];
+ const vues=['accueil','programme','lieux','trombinoscope','portrait','souvenirs','jeux','pratique'];
  function montrer(){let h=(location.hash||'#accueil').slice(1);if(!vues.includes(h))h='accueil';
   vues.forEach(v=>document.getElementById('v-'+v).classList.toggle('actif',v===h));
   document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+h));window.scrollTo(0,0);}
@@ -692,9 +728,57 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   const hero=document.querySelector('.heros');let att=false;addEventListener('scroll',()=>{if(att)return;att=true;requestAnimationFrame(()=>{att=false;hero.style.setProperty('--p',Math.min(1,scrollY/600).toFixed(3))})},{passive:true})}
  // agrandir un portrait du trombinoscope (clic, Entrée ou Espace ; Échap pour fermer)
  const loupe=document.getElementById('loupe');let retour=null;
- function ouvre(x,src){const im=document.getElementById('loupeImg'),c=document.getElementById('loupeNom'),m=document.createElement('small');im.src=src;im.alt='Portrait de '+x.p+' '+x.i+'.';c.textContent=x.p+' '+x.i+'.';m.textContent=x.t||x.s;c.appendChild(m);retour=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
- function ferme(){loupe.hidden=true;if(retour&&retour.focus)retour.focus()}
+ let retourLoupe=null;
+ function ouvre(x,src){{const v=loupe.querySelector('iframe');if(v)v.remove();document.getElementById('loupeImg').hidden=false}const im=document.getElementById('loupeImg'),c=document.getElementById('loupeNom'),m=document.createElement('small');im.src=src;im.alt='Portrait de '+x.p+' '+x.i+'.';c.textContent=x.p+' '+x.i+'.';m.textContent=x.t||x.s;c.appendChild(m);retour=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
+ function ferme(){loupe.hidden=true;{const v=loupe.querySelector('iframe');if(v)v.remove()}if(retourLoupe){retourLoupe.focus();retourLoupe=null;return}if(retour&&retour.focus)retour.focus()}
  loupe.addEventListener('click',e=>{if(!e.target.closest('figure'))ferme()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!loupe.hidden)ferme()});
+ // souvenirs : galerie et envoi (10 photos et 2 vidéos par personne)
+ (function(){
+  const MAXP=10,MAXV=2,MAXMO=20,sel=document.getElementById('sQui'),fic=document.getElementById('sFic'),acc=document.getElementById('sAccord'),bt=document.getElementById('sEnvoyer'),ret=document.getElementById('sRetour'),reste=document.getElementById('sReste'),gal=document.getElementById('galerie'),vide=document.getElementById('sVide');
+  let LISTE=[],filtre='tout',charge=false;
+  PRESENTS.slice().sort((a,b)=>a.p.localeCompare(b.p,'fr')).forEach(x=>sel.add(new Option(x.p+' '+x.i+'. — '+(x.t||x.s),x.p+'|'+x.i)));
+  if(MOI)sel.value=MOI;
+  const nom=k=>{const x=PRESENTS.find(y=>y.p+'|'+y.i===k);return x?x.p+' '+x.i+'.':''};
+  const compte=(k,t)=>LISTE.filter(e=>e.qui===k&&e.type===t).length;
+  function etat(){const k=sel.value,f=[...fic.files];
+   if(!k){reste.textContent='';}else{reste.textContent='Il vous reste '+Math.max(0,MAXP-compte(k,'image'))+' photo(s) et '+Math.max(0,MAXV-compte(k,'video'))+' vidéo(s) à partager.'}
+   bt.disabled=!(k&&f.length&&acc.checked)}
+  function dessine(){gal.textContent='';const l=LISTE.filter(e=>filtre==='tout'||e.type===filtre);vide.hidden=l.length>0;
+   l.forEach(e=>{const f=document.createElement('figure');f.className='souv'+(e.type==='video'?' video':'');f.tabIndex=0;f.setAttribute('role','button');
+    const im=document.createElement('img');im.loading='lazy';im.alt=(e.type==='video'?'Vidéo':'Photo')+' partagée par '+nom(e.qui);im.src=e.type==='video'?'https://drive.google.com/thumbnail?id='+e.id+'&sz=w600':e.url;
+    const c=document.createElement('small');c.textContent=nom(e.qui);f.append(im,c);
+    const go=()=>voir(e);f.onclick=go;f.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}};gal.appendChild(f)})}
+  function voir(e){const fig=loupe.querySelector('figure'),img=document.getElementById('loupeImg'),cap=document.getElementById('loupeNom');
+   const vieux=fig.querySelector('iframe');if(vieux)vieux.remove();
+   if(e.type==='video'){img.hidden=true;const fr=document.createElement('iframe');fr.src='https://drive.google.com/file/d/'+e.id+'/preview';fr.allow='autoplay';fr.title='Vidéo';fig.insertBefore(fr,cap)}
+   else{img.hidden=false;img.src=e.url;img.alt='Photo partagée par '+nom(e.qui)}
+   cap.textContent='Partagé par '+nom(e.qui);retourLoupe=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
+  function charger(){if(!ENVOI_URL)return;fetch(ENVOI_URL+'?action=souvenirs').then(r=>r.json()).then(d=>{if(d&&d.ok){LISTE=d.souvenirs||[];dessine();etat()}}).catch(()=>{})}
+  const lit=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
+  function allege(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();
+   im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};
+   im.onerror=()=>{URL.revokeObjectURL(u);ko()};im.src=u})}
+  bt.onclick=async()=>{const k=sel.value;if(!k||!acc.checked)return;
+   if(!ENVOI_URL){ret.innerHTML='L\'envoi sera actif sur le site public.';ret.classList.add('vu');return}
+   let rp=MAXP-compte(k,'image'),rv=MAXV-compte(k,'video'),ok=0;const notes=[];bt.disabled=true;ret.classList.add('vu');
+   const f=[...fic.files];
+   for(let n=0;n<f.length;n++){const x=f[n],video=/^video\//.test(x.type);
+    ret.textContent='Envoi '+(n+1)+' sur '+f.length+'…';
+    if(video&&rv<=0){notes.push(x.name+' : limite de '+MAXV+' vidéos atteinte');continue}
+    if(!video&&rp<=0){notes.push(x.name+' : limite de '+MAXP+' photos atteinte');continue}
+    if(video&&x.size>MAXMO*1048576){notes.push(x.name+' : vidéo trop lourde (plus de '+MAXMO+' Mo)');continue}
+    try{const data=video?await lit(x):await allege(x);
+     const r=await fetch(ENVOI_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'souvenir',qui:k,accord:true,fichier:data,nom:x.name})}).then(r=>r.json());
+     if(r&&r.ok){ok++;video?rv--:rp--}else notes.push(x.name+' : '+((r&&r.erreur)==='limite'?'limite atteinte':'refusé'))}
+    catch(e){notes.push(x.name+' : envoi impossible'+(video?' (essayez une vidéo plus courte)':''))}}
+   ret.innerHTML=(ok?'<b>Merci !</b> '+ok+' fichier(s) partagé(s).':'Aucun fichier envoyé.')+(notes.length?'<br>'+notes.map(t=>t.replace(/</g,'&lt;')).join('<br>'):'');
+   if(ok){confettis(innerWidth/2,innerHeight/2);fic.value=''}
+   charger();bt.disabled=false;etat()};
+  sel.onchange=()=>{if(sel.value&&sel.value!==qui.value){qui.value=sel.value;qui.onchange()}etat()};fic.onchange=etat;acc.onchange=etat;
+  document.getElementById('sFiltres').onclick=e=>{const b=e.target.closest('button');if(!b)return;filtre=b.dataset.f;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));dessine()};
+  function vue(){if(location.hash==='#souvenirs'){if(MOI&&!sel.value)sel.value=MOI;etat();if(!charge){charge=true;charger()}}}
+  addEventListener('hashchange',vue);vue();setInterval(()=>{if(location.hash==='#souvenirs')charger()},60000);
+ })();
 })();
 </script></body></html>
