@@ -7,12 +7,14 @@
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}body{font-family:'Outfit',system-ui,sans-serif;background:var(--sable);color:var(--encre);line-height:1.55;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:var(--terre)}
 header{position:sticky;top:0;z-index:30;background:rgba(246,235,213,.95);backdrop-filter:blur(6px);border-bottom:1px solid #E5D5B5}
-.barre{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 16px}
+.barre{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 16px}
 .barre img{height:26px;width:auto}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}nav::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;text-decoration:none;color:var(--encre);font-weight:500;font-size:15px;padding:7px 12px;border-radius:999px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--encre);font-weight:500;font-size:14.5px;padding:7px 10px;border-radius:999px}
 nav a.actif{background:var(--nuit);color:#fff}
-@media(max-width:760px){.barre{flex-direction:column;align-items:stretch;gap:6px}.barre img{align-self:center}nav{justify-content:flex-start}}
+@media(max-width:1239px){.barre{flex-direction:column;align-items:stretch;gap:6px}.barre img{align-self:center}nav{justify-content:center;flex-wrap:wrap}}
+@media(min-width:761px) and (max-width:1100px){nav{gap:2px}nav a{font-size:14px;padding:7px 9px}}
+@media(max-width:760px){nav{justify-content:flex-start;flex-wrap:nowrap}}
 .radio{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--nuit);color:#fff;border-radius:999px;padding:6px;border:1px solid rgba(233,162,59,.6);box-shadow:0 8px 22px rgba(20,30,40,.35)}
 #musique{display:flex;align-items:center;gap:9px;border:0;background:none;color:inherit;font:600 15px 'Outfit',system-ui,sans-serif;cursor:pointer;padding:0 13px 0 0;border-radius:999px}
 .radio.joue #musique{padding-right:0}
@@ -403,7 +405,7 @@ p.nb-inscrits{margin:6px 0 0}
 </defs></svg>
 
 <header><div class="barre"><img src="img/logo.png" alt="FORMAPELEC">
-<nav id="menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#inscrits">Inscrits</a><a href="#lieux">Lieux</a><a href="#trombinoscope">Trombinoscope</a><a href="#portrait">Mon portrait</a><a href="#souvenirs">Souvenirs</a><a href="#jeux">Jeux</a><a href="#pratique">Infos pratiques</a></nav></div><svg class="fanions" aria-hidden="true" focusable="false"><rect width="100%" height="22" fill="url(#p-fil)"/><rect class="ga" width="100%" height="22" fill="url(#p-ampA)"/><rect class="gb" width="100%" height="22" fill="url(#p-ampB)"/></svg></header>
+<nav id="menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#inscrits">Inscription concours de fléchettes</a><a href="#lieux">Lieux</a><a href="#trombinoscope">Trombinoscope</a><a href="#portrait">Mon portrait</a><a href="#souvenirs">Souvenirs</a><a href="#jeux">Jeux</a><a href="#pratique">Infos pratiques</a></nav></div><svg class="fanions" aria-hidden="true" focusable="false"><rect width="100%" height="22" fill="url(#p-fil)"/><rect class="ga" width="100%" height="22" fill="url(#p-ampA)"/><rect class="gb" width="100%" height="22" fill="url(#p-ampB)"/></svg></header>
 <div class="radio" id="radio"><button id="musique" type="button" aria-pressed="false" aria-label="Lancer la musique"><span class="disque" aria-hidden="true"></span><span class="lib">Musique</span></button><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="titre-piste" id="titre"></span><button id="suiv" type="button" aria-label="Morceau suivant"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2.5v11l8-5.5zM11.5 2.5H14v11h-2.5z" fill="currentColor"/></svg></button></div>
 <audio id="audio" preload="none"></audio>
 
@@ -539,7 +541,7 @@ p.nb-inscrits{margin:6px 0 0}
 
 <section class="vue" id="v-inscrits">
  <div class="cadre">
-  <div class="entete"><div><span class="et">Jeudi 17 décembre · 19 h</span><h2>Concours de fléchettes</h2>
+  <div class="entete"><div><span class="et">Jeudi 17 décembre · 19 h</span><h2>Inscription au concours de fléchettes</h2>
   <p class="chapo">Kevin et Brandon animent le concours, par équipes de site, avec une finale à 21 h 30. Inscrivez-vous en deux clics : la liste des joueurs se met à jour toute seule.</p></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-roulotte" x="4" y="32" width="138" height="92"/><use href="#d-flechette" x="150" y="78" width="46" height="46"/><rect x="266.3" y="86" width="3.4" height="37" rx="1.2" fill="currentColor"/><use href="#d-cible" x="232" y="20" width="72" height="72"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
   <div class="insc">
    <div class="insc-form">
@@ -728,7 +730,7 @@ const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pie
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261201-085657';
+ const VERSION='20261201-090312';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
@@ -736,7 +738,8 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  const vues=['accueil','programme','inscrits','lieux','trombinoscope','portrait','souvenirs','jeux','pratique'];
  function montrer(){let h=(location.hash||'#accueil').slice(1);if(!vues.includes(h))h='accueil';
   vues.forEach(v=>document.getElementById('v-'+v).classList.toggle('actif',v===h));
-  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+h));window.scrollTo(0,0);}
+  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+h));window.scrollTo(0,0);
+  const n=document.getElementById('menu'),a=n.querySelector('a.actif');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2;}
  // à l'ouverture, on arrive toujours sur l'accueil
  try{history.scrollRestoration='manual'}catch(_){}
  let depart='accueil';
@@ -1002,7 +1005,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
    f.append(im,b,m);f.onclick=()=>ouvre(x,r.url);z.appendChild(f)});
   if(z.children.length<4){const f=document.createElement('figure'),im=document.createElement('img'),b=document.createElement('b'),m=document.createElement('small');im.src='img/go/mascotte.jpg';im.alt='TST-K WAY, la mascotte de Pont-du-Château';b.textContent='TST-K WAY';m.textContent='la mascotte, en attendant le vôtre';f.append(im,b,m);f.onclick=()=>{location.hash='#portrait'};z.appendChild(f)}}
  recents([]);
- // concours de fléchettes : inscription des invités et liste des inscrits (onglet « Inscrits », rappels sur l'accueil)
+ // concours de fléchettes : inscription des invités et liste des inscrits (onglet « Inscription concours de fléchettes », rappels sur l'accueil)
  const cree=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;return e};
  const cleDe=x=>x.p+'|'+x.i,parCle=k=>PRESENTS.find(y=>cleDe(y)===k),estInscrit=k=>FLECHES.some(f=>f.qui===k),nomDe=x=>x.p+' '+x.i+'.';
  const quand=d=>{const x=new Date(d);return 'le '+(x.getDate()===1?'1er':x.getDate())+' '+x.toLocaleDateString('fr-FR',{month:'short'})+' à '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
