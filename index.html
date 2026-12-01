@@ -344,7 +344,20 @@ p.nb-inscrits{margin:6px 0 0}
 .insc-form h3{margin:0 0 12px;color:var(--nuit);font-size:21px}
 .insc-form label{display:block;font-weight:600;margin-bottom:6px}
 .insc-form select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid #D9C7A3;background:#fff;margin-bottom:12px}
-.insc-etat{margin:0 0 12px;font-weight:600;color:var(--olive)}
+.champion{position:relative;display:flex;align-items:center;gap:22px;max-width:900px;margin:38px auto 0;padding:22px 26px;border-radius:20px;color:#fff;background:radial-gradient(circle at 14% 18%,#2C5268,#1E3A4C 58%,#14283A);box-shadow:inset 0 0 0 1.5px rgba(194,149,52,.6),0 14px 26px rgba(20,30,45,.2);overflow:hidden}
+.champion.haut{max-width:none;margin:0 0 26px}
+.champion>img{flex:none;width:112px;height:112px;border-radius:14px;object-fit:cover;box-shadow:0 0 0 2px var(--or),0 8px 16px rgba(0,0,0,.3)}
+.champion .cible{flex:none;width:78px;height:78px;color:#F6EBD5;--lum:#1E3A4C}
+.champion .et{color:#F2C96B;margin-bottom:2px}.champion .et:before{background:#F2C96B}
+.champion h3{margin:0;font:700 clamp(25px,3.1vw,33px)/1.15 'Playfair Display',Georgia,serif;color:#FFE6A8}
+.champion .palmares{margin:3px 0 9px;font-weight:600;font-size:16.5px}
+.champion blockquote{margin:0;font:italic 600 16.5px/1.45 'Playfair Display',Georgia,serif;color:#F6EBD5}
+.champion blockquote b{color:#FFE6A8}
+.champion cite{font:400 17px 'Pacifico',cursive;color:#F2C96B;margin-left:8px;white-space:nowrap}
+.champion .laur{position:absolute;right:-26px;bottom:-14px;width:230px;opacity:.13;pointer-events:none}
+@media(max-width:640px){.champion{flex-direction:column;text-align:center;gap:14px;padding:22px 18px}.champion .et{justify-content:center;text-align:center}.champion .et:before{display:none}.champion>img{width:132px;height:132px}}
+.insc-etat{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#EAF3EC;border:1px solid #BCD6C1;color:#2F5A3A}
+.insc-etat b{display:block}.insc-etat span{display:block;font-size:14.5px;margin-top:2px}
 .insc-etat:empty{display:none}
 .insc-compte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 50% 30%,#2C5268,#1E3A4C 65%,#14283A)}
 .insc-compte svg{width:58px;height:58px;color:#0E1B25;--lum:#F6EBD5}
@@ -386,7 +399,8 @@ p.nb-inscrits{margin:6px 0 0}
 .g-cel .oui{color:var(--olive);font-weight:600}
 .g-cel .non{color:var(--gris)}
 .g-actions{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:16px}
-@media(max-width:760px){.insc{grid-template-columns:1fr}.g-tete{display:none}.g-ligne{grid-template-columns:1fr 1fr;gap:10px 12px;align-items:start}.g-qui{grid-column:1/-1}.g-cel.zero{display:none}.g-cel:before{content:attr(data-t);flex:0 0 100%;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}}
+@media(max-width:760px){#v-inscrits .cadre{display:flex;flex-direction:column}#v-inscrits .cadre>.insc{order:1}#v-inscrits .cadre>.champion{order:2;margin:0 0 34px}#v-inscrits .cadre>.insc-titre{order:3}#v-inscrits .cadre>.equipes{order:4}#v-inscrits .cadre>.gestion{order:5}
+.insc{grid-template-columns:1fr}.g-tete{display:none}.g-ligne{grid-template-columns:1fr 1fr;gap:10px 12px;align-items:start}.g-qui{grid-column:1/-1}.g-cel.zero{display:none}.g-cel:before{content:attr(data-t);flex:0 0 100%;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}}
 </style></head><body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <pattern id="p-galon" width="56" height="18" patternUnits="userSpaceOnUse"><rect width="56" height="18" fill="#1B1512"/><path d="M0 1.5h56M0 16.5h56" stroke="#E9A23B"/><path d="M0 9Q4 6 9 9M19 9Q27 5 34.5 9M49.5 9Q53 12 56 9" fill="none" stroke="#6B8F71" stroke-width=".9"/><g fill="#C8553D"><circle cx="14" cy="5.6" r="2.3"/><circle cx="17.2" cy="7.9" r="2.3"/><circle cx="16" cy="11.8" r="2.3"/><circle cx="12" cy="11.8" r="2.3"/><circle cx="10.8" cy="7.9" r="2.3"/><circle cx="42" cy="9" r="1.7"/></g><g fill="#E9A23B"><circle cx="14" cy="9" r="1.6"/><ellipse cx="38.3" cy="9" rx="3.6" ry="1.6" transform="rotate(-22 38.3 9)"/><ellipse cx="45.7" cy="9" rx="3.6" ry="1.6" transform="rotate(22 45.7 9)"/></g></pattern>
@@ -481,8 +495,8 @@ p.nb-inscrits{margin:6px 0 0}
    <span class="et">Jeudi 17 décembre</span><h2>À l'affiche de la soirée</h2>
    <div class="mur">
     <figure class="cadre-bois">
-     <img src="img/go/animateurs.jpg" alt="Kevin et Brandon, animateurs du concours de fléchettes, pouces levés devant une cible" width="1200" height="800">
-     <figcaption><b>Kevin et Brandon</b><small>Concours de fléchettes · 19 h</small></figcaption>
+     <img src="img/go/animateurs.jpg" alt="Kevin Maronne et Brandon Falck, animateurs du concours de fléchettes, pouces levés devant une cible" width="1200" height="800">
+     <figcaption><b>Kevin Maronne et Brandon Falck</b><small>Concours de fléchettes · 19 h</small></figcaption>
     </figure>
     <figure class="carte-jeu">
      <span class="idx" aria-hidden="true">A<svg viewBox="0 0 20 22" focusable="false"><path d="M10 1C10 1 1 8.5 1 13.5a4.5 4.5 0 0 0 7.6 3.2C8.4 18.6 7.6 20 6 21h8c-1.6-1-2.4-2.4-2.6-4.3A4.5 4.5 0 0 0 19 13.5C19 8.5 10 1 10 1Z"/></svg></span>
@@ -495,6 +509,7 @@ p.nb-inscrits{margin:6px 0 0}
      <figcaption><b>Tonito Gypsy</b><small>et son fils · guitares · 18 h et 22 h</small></figcaption>
     </figure>
    </div>
+   <div class="champion"><svg class="cible" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div><span class="et">Avec l'un des plus grands champions de fléchettes</span><h3>Kevin Maronne</h3><p class="palmares">Grand champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur, comme mon coach <b>Brandon Falck</b>. » <cite>Henri P.</cite></blockquote></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
    <a class="joueurs" href="#inscrits"><span class="pile" id="aPile"></span><b id="aTexte">Concours de fléchettes : les inscriptions sont ouvertes</b><span class="btn petit" id="aBouton">Je m'inscris</span></a>
    <p class="suite"><a class="btn" href="#programme">Tout le programme</a> <a class="btn sec" href="#jeux">Je m'échauffe aux fléchettes</a></p>
    <div class="mascotte">
@@ -508,7 +523,7 @@ p.nb-inscrits{margin:6px 0 0}
   <div class="cartes">
    <div class="carte"><svg class="coin l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-roulotte"/></svg><div class="chiffre" id="nbPres">36</div><h3>voyageurs</h3><p>ont déjà répondu présent.</p></div>
    <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-roue"/></svg><div class="chiffre">12 h</div><h3>Déjeuner, puis réunion annuelle à 14 h</h3><p>Jeudi 17 décembre, au restaurant Un Des Sens.</p></div>
-   <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="chiffre">19 h</div><h3>Fléchettes</h3><p>Animation avec Kevin et Brandon, finale à 21 h 30.</p><p style="margin-top:8px"><a href="#inscrits">Je m'inscris</a> · <a href="#jeux">Je m'échauffe</a></p><p class="nb-inscrits"></p></div>
+   <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="chiffre">19 h</div><h3>Fléchettes</h3><p>Animation avec Kevin et Brandon, finale à 21 h 30.</p><p style="margin-top:8px"><a class="lien-insc" href="#inscrits">Je m'inscris</a> · <a href="#jeux">Je m'échauffe</a></p><p class="nb-inscrits"></p></div>
    <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-guitare"/></svg><div class="chiffre">♪</div><h3>Soirée de gala</h3><p>Tonito Gypsy et son fils, Magic Hiro, DJ jusqu'à minuit.</p></div>
   </div>
  </div>
@@ -524,7 +539,7 @@ p.nb-inscrits{margin:6px 0 0}
    <li><div class="h">16 h – 18 h</div><div><b>Installation à l'hôtel Eklo</b> <span>— on pose les valises</span></div><svg class="pic l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-caravane"/></svg></li>
    <li><div class="h">18 h 00</div><div><b>Accueil musical</b> <span>— Tonito Gypsy et son fils, close-up</span><br><span>Dress code pour les volontaires : mode voyageur (chemise, gilet, pantalon ou jupe longue, chapeau ou foulard) — aucune obligation</span></div><img class="mini" src="img/go/tonito-mini.jpg" alt="" width="40" height="40"></li>
    <li><div class="h">18 h 45</div><div><b>Cocktail dînatoire</b> <span>et DJ — Un Des Sens</span></div></li>
-   <li class="fort"><div class="h">19 h 00</div><div><b>Animation fléchettes avec Kevin et Brandon</b> <span>— par équipes de site</span><br><span><a href="#inscrits">Je m'inscris au concours</a> · <span class="nb-inscrits"></span></span></div><img class="mini" src="img/go/animateurs-mini.jpg" alt="" width="40" height="40"></li>
+   <li class="fort"><div class="h">19 h 00</div><div><b>Animation fléchettes avec Kevin et Brandon</b> <span>— par équipes de site</span><br><span><a class="lien-insc" href="#inscrits">Je m'inscris au concours</a> · <span class="nb-inscrits"></span></span></div><img class="mini" src="img/go/animateurs-mini.jpg" alt="" width="40" height="40"></li>
    <li><div class="h">20 h 00</div><div><b>Prises de parole</b> <span>et mises à l'honneur, départ en retraite de Patrick G.</span></div></li>
    <li><div class="h">20 h 45</div><div><b>Spectacle de magie</b> <span>— Magic Hiro</span></div><img class="mini" src="img/go/magicien-mini.jpg" alt="" width="40" height="40"></li>
    <li class="fort"><div class="h">21 h 30</div><div><b>Finale des fléchettes</b> <span>et remise des prix</span></div><svg class="pic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-flechette"/></svg></li>
@@ -542,7 +557,8 @@ p.nb-inscrits{margin:6px 0 0}
 <section class="vue" id="v-inscrits">
  <div class="cadre">
   <div class="entete"><div><span class="et">Jeudi 17 décembre · 19 h</span><h2>Inscription au concours de fléchettes</h2>
-  <p class="chapo">Kevin et Brandon animent le concours, par équipes de site, avec une finale à 21 h 30. Inscrivez-vous en deux clics : la liste des joueurs se met à jour toute seule.</p></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-roulotte" x="4" y="32" width="138" height="92"/><use href="#d-flechette" x="150" y="78" width="46" height="46"/><rect x="266.3" y="86" width="3.4" height="37" rx="1.2" fill="currentColor"/><use href="#d-cible" x="232" y="20" width="72" height="72"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+  <p class="chapo">Un concours par équipes de site, animé par Kevin Maronne et Brandon Falck, avec une finale à 21 h 30. Inscrivez-vous en deux clics : la liste des joueurs se met à jour toute seule.</p></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-roulotte" x="4" y="32" width="138" height="92"/><use href="#d-flechette" x="150" y="78" width="46" height="46"/><rect x="266.3" y="86" width="3.4" height="37" rx="1.2" fill="currentColor"/><use href="#d-cible" x="232" y="20" width="72" height="72"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+  <div class="champion haut"><img src="img/go/animateurs-mini.jpg" alt="Kevin Maronne et Brandon Falck, animateurs du concours" width="240" height="240" loading="lazy"><div><span class="et">Avec l'un des plus grands champions de fléchettes</span><h3>Kevin Maronne</h3><p class="palmares">Grand champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur, comme mon coach <b>Brandon Falck</b>. » <cite>Henri P.</cite></blockquote></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
   <div class="insc">
    <div class="insc-form">
     <h3>Je m'inscris</h3>
@@ -551,7 +567,7 @@ p.nb-inscrits{margin:6px 0 0}
     <p class="insc-etat" id="iEtat" aria-live="polite"></p>
     <button class="btn" type="button" id="iBouton" disabled>Je m'inscris au concours</button>
     <div class="retour" id="iRetour" aria-live="polite"></div>
-    <p class="aide">Un changement d'avis ? Le même bouton permet de se désinscrire.</p>
+    <p class="aide" id="iAide">Un changement d'avis ? Le même bouton permet de se désinscrire.</p>
    </div>
    <div class="insc-compte">
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg>
@@ -670,7 +686,7 @@ p.nb-inscrits{margin:6px 0 0}
     <div class="score"><span>Volée<b id="fVolee">0</b></span><span>Fléchettes<b id="fReste">●●●</b></span><span>Record<b id="fRecord">–</b></span></div>
     <p class="annonce" id="fAnnonce" aria-live="polite">Le viseur bouge tout seul : lancez au bon moment.</p>
     <button class="btn" type="button" id="fLancer">Lancer</button><button class="btn sec" type="button" id="fRejouer" hidden>Nouvelle volée</button>
-    <p class="aide" style="margin:16px auto 0">Le vrai concours, c'est jeudi 17 à 19 h avec Kevin et Brandon. <a href="#inscrits">Je m'inscris</a></p>
+    <p class="aide" style="margin:16px auto 0">Le vrai concours, c'est jeudi 17 à 19 h avec Kevin et Brandon. <a class="lien-insc" href="#inscrits">Je m'inscris</a></p>
    </article>
    <article class="jeu" id="jeu-q">
     <h3><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-chapeau"/></svg>Qui est-ce ?</h3>
@@ -713,7 +729,7 @@ p.nb-inscrits{margin:6px 0 0}
   <div class="cartes">
    <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-chapeau"/></svg><h3>Dress code : mode voyageur</h3><p>Pour les volontaires.</p><p style="margin-top:6px"><b>Messieurs :</b> chemise, gilet, pantalon et chapeau.</p><p style="margin-top:6px"><b>Mesdames :</b> chemise, gilet, jupe longue, et chapeau ou foulard.</p><p style="margin-top:6px">Aucune obligation.</p></div>
    <div class="carte av"><svg class="coin l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-caravane"/></svg><h3>Hôtel</h3><p>Chambre à l'hôtel Eklo pour celles et ceux qui ont demandé une nuitée, petit-déjeuner inclus.</p></div>
-   <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-flechette"/></svg><h3>Fléchettes</h3><p>Équipes par site. Échauffement à partir de 19 h avec Kevin et Brandon, finale à 21 h 30.</p><p style="margin-top:6px"><a href="#inscrits">Je m'inscris au concours</a></p></div>
+   <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-flechette"/></svg><h3>Fléchettes</h3><p>Équipes par site. Échauffement à partir de 19 h avec Kevin et Brandon, finale à 21 h 30.</p><p style="margin-top:6px"><a class="lien-insc" href="#inscrits">Je m'inscris au concours</a></p></div>
    <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-roue"/></svg><h3>Une question ?</h3><p>Contactez la direction ou votre responsable de site.</p></div>
   </div>
  </div>
@@ -730,7 +746,7 @@ const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pie
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261201-090312';
+ const VERSION='20261201-095144';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
@@ -758,7 +774,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  document.getElementById('nbPres').textContent=PRESENTS.filter(x=>x.s!=='Invité').length;
  let MOI=null,FLECHES=[];
  function bienvenue(x){const k=x.p+'|'+x.i,b=document.getElementById('bienvenue'),ph=PHOTOS[k];
-  b.innerHTML=(ph?'<div class="moi"><img src="'+ph+'" alt=""></div>':'<div class="ini">'+x.p[0]+x.i+'</div>')+'<div><h3>Bonjour '+x.p+' !</h3><p>Votre place est réservée pour l\'évasion des 17 et 18 décembre.'+(ph?' Votre portrait est au trombinoscope.':' Envie de jouer le jeu ? Créez votre portrait de voyageur.')+'</p><div class="actions"><a class="btn" href="#portrait">'+(ph?'Changer mon portrait':'Créer mon portrait')+'</a><a class="btn sec" href="#inscrits">'+(FLECHES.some(f=>f.qui===k)?'Fléchettes : inscription enregistrée ✓':'M\'inscrire aux fléchettes')+'</a><button type="button" class="lien" id="pasmoi">Ce n\'est pas vous ?</button></div></div>';
+  b.innerHTML=(ph?'<div class="moi"><img src="'+ph+'" alt=""></div>':'<div class="ini">'+x.p[0]+x.i+'</div>')+'<div><h3>Bonjour '+x.p+' !</h3><p>Votre place est réservée pour l\'évasion des 17 et 18 décembre.'+(ph?' Votre portrait est au trombinoscope.':' Envie de jouer le jeu ? Créez votre portrait de voyageur.')+'</p><div class="actions"><a class="btn" href="#portrait">'+(ph?'Changer mon portrait':'Créer mon portrait')+'</a><a class="btn sec" href="#inscrits">'+(FLECHES.some(f=>f.qui===k)?'Fléchettes : inscription déjà enregistrée ✓':'M\'inscrire aux fléchettes')+'</a><button type="button" class="lien" id="pasmoi">Ce n\'est pas vous ?</button></div></div>';
   document.getElementById('pasmoi').onclick=()=>{qui.value='';qui.onchange()}}
  function anonyme(){const b=document.getElementById('bienvenue');
   b.innerHTML='<div class="ini"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-chapeau"/></svg></div><div><h3>Bonjour !</h3><p>Bienvenue à bord de L\'Évasion. Dites-nous qui vous êtes pour retrouver votre place parmi les voyageurs.</p></div>';
@@ -1012,6 +1028,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const envoi=o=>fetch(ENVOI_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(r=>r.json());
  const SITES=['Cachan','Dardilly','Pont-du-Château','Direction','Invité'];
+ let insCours=false,insFrais=null;
  const iQui=document.getElementById('iQui'),iBt=document.getElementById('iBouton'),iEt=document.getElementById('iEtat'),iRet=document.getElementById('iRetour');
  PRESENTS.slice().sort((a,b)=>a.p.localeCompare(b.p,'fr')).forEach(x=>iQui.add(new Option(nomDe(x)+' — '+(x.t||x.s),cleDe(x))));
  function pastille(x){const s=cree('span','pastille'),ph=PHOTOS[cleDe(x)];if(ph){const im=cree('img');im.src=ph;im.alt='';im.loading='lazy';s.appendChild(im)}else s.textContent=x.p[0]+x.i;return s}
@@ -1020,7 +1037,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   document.getElementById('iNb').textContent=n;document.getElementById('iNbLib').textContent=n>1?'joueurs inscrits':'joueur inscrit';
   const pile=document.getElementById('aPile');pile.textContent='';l.slice(0,10).forEach(x=>{const p=pastille(x);p.title=nomDe(x);pile.appendChild(p)});
   document.getElementById('aTexte').textContent=n?n+(n>1?' joueurs inscrits':' joueur inscrit')+' au concours de fléchettes':'Concours de fléchettes : les inscriptions sont ouvertes';
-  document.getElementById('aBouton').textContent=MOI&&estInscrit(MOI)?'Voir les inscrits':'Je m\'inscris';
+  document.getElementById('aBouton').textContent=MOI&&estInscrit(MOI)?'Voir les inscrits':'Je m\'inscris';liensInsc();
   const zs=document.getElementById('iSites'),ze=document.getElementById('iEquipes');zs.textContent='';ze.textContent='';
   SITES.forEach(s=>{const g=l.filter(x=>x.s===s);if(!g.length&&(s==='Direction'||s==='Invité'))return;
    const c=cree('span','puce',s);c.appendChild(cree('b',null,g.length));zs.appendChild(c);
@@ -1029,17 +1046,28 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
    else{const ol=cree('ol');g.forEach(x=>{const li=cree('li');li.appendChild(pastille(x));li.appendChild(cree('span',null,nomDe(x)));if(cleDe(x)===MOI)li.classList.add('moi');ol.appendChild(li)});eq.appendChild(ol)}
    ze.appendChild(eq)});
   insEtat()}
- function insEtat(){const k=iQui.value,x=k&&parCle(k),oui=!!x&&estInscrit(k);iBt.disabled=!x;
-  iEt.textContent=oui?x.p+', vous êtes sur la liste des joueurs.':'';
-  iBt.textContent=oui?'Me désinscrire':'Je m\'inscris au concours';iBt.classList.toggle('sec',oui)}
- iBt.onclick=()=>{const k=iQui.value,x=parCle(k);if(!x)return;const veut=!estInscrit(k);iRet.classList.add('vu');
-  if(!ENVOI_URL){iRet.textContent='L\'inscription se fait sur le site public.';return}
-  iBt.disabled=true;iRet.textContent='Enregistrement…';
-  envoi({action:'inscription',qui:k,inscrit:veut}).then(r=>{if(!r||!r.ok)throw 0;FLECHES=r.fleches||[];inscrits();if(MOI===k)bienvenue(x);
-    iRet.textContent=veut?'C\'est noté, '+x.p+' : rendez-vous jeudi 17 à 19 h, fléchettes en main.':'Votre désinscription est enregistrée.';
-    if(veut){son('ding');const b=iBt.getBoundingClientRect();confettis(b.left+b.width/2,b.top)}})
-   .catch(()=>{iRet.textContent='L\'inscription n\'a pas abouti. Vérifiez votre connexion, puis réessayez.';insEtat()})};
- iQui.onchange=()=>{iRet.classList.remove('vu');if(iQui.value!==qui.value){qui.value=iQui.value;qui.onchange()}else insEtat()};
+ function insEtat(){const k=iQui.value,x=k&&parCle(k),f=x&&FLECHES.find(f=>f.qui===k),oui=!!f;iBt.disabled=!x||insCours;iEt.textContent='';
+  if(oui&&insFrais===k){iEt.appendChild(cree('b',null,'✓ '+x.p+', votre inscription est enregistrée.'));iEt.appendChild(cree('span',null,'Vous figurez maintenant sur la liste des joueurs.'))}
+  else if(oui){iEt.appendChild(cree('b',null,'✓ '+x.p+', votre inscription est déjà enregistrée.'));iEt.appendChild(cree('span',null,'Vous figurez sur la liste des joueurs depuis '+quand(f.date)+'. Rien à refaire : rendez-vous jeudi 17 à 19 h.'))}
+  delete iBt.dataset.pret;iBt.classList.remove('rouge');iBt.textContent=oui?'Me désinscrire':'Je m\'inscris au concours';iBt.classList.toggle('sec',oui);iBt.classList.toggle('petit',oui);
+  document.getElementById('iAide').textContent=oui?'Un empêchement ? Le bouton ci-dessus permet de se désinscrire, après confirmation.':'Un changement d\'avis ? Le même bouton permet de se désinscrire.'}
+ // liens « Je m'inscris » du site : pour un invité déjà inscrit, ils le disent au lieu de proposer une inscription
+ function liensInsc(){const oui=!!MOI&&estInscrit(MOI);document.querySelectorAll('a.lien-insc').forEach(a=>{if(!a.dataset.l)a.dataset.l=a.textContent;a.textContent=oui?'Inscription déjà enregistrée ✓':a.dataset.l})}
+ iBt.onclick=()=>{const k=iQui.value,x=parCle(k);if(!x)return;const veut=!estInscrit(k);
+  if(!ENVOI_URL){iRet.classList.add('vu');iRet.textContent='L\'inscription se fait sur le site public.';return}
+  // désinscription : en deux temps, pour éviter le clic malheureux
+  if(!veut&&!iBt.dataset.pret){iBt.dataset.pret='1';iBt.textContent='Confirmer ma désinscription';iBt.classList.add('rouge');setTimeout(()=>{if(iBt.dataset.pret&&!iBt.disabled)insEtat()},5000);return}
+  iRet.classList.add('vu');insCours=true;iBt.disabled=true;iRet.textContent=veut?'Vérification…':'Enregistrement…';
+  const fini=t=>{insCours=false;inscrits();if(MOI===k)bienvenue(x);iRet.textContent=t};
+  // avant d'inscrire, on relit la liste à jour : si la personne y figure déjà, on le lui dit et on n'enregistre rien de plus
+  (veut?fetch(ENVOI_URL+'?action=liste').then(r=>r.json()).then(d=>{if(!d||!d.ok||!d.fleches)throw 0;applique(d)}):Promise.resolve())
+   .then(()=>{if(veut&&estInscrit(k)){fini(x.p+', vous figuriez déjà sur la liste : votre inscription est bien enregistrée, rien à refaire.');return}
+     iRet.textContent='Enregistrement…';
+     return envoi({action:'inscription',qui:k,inscrit:veut}).then(r=>{if(!r||!r.ok)throw 0;FLECHES=r.fleches||[];insFrais=veut?k:null;
+       fini(veut?'C\'est noté, '+x.p+' : rendez-vous jeudi 17 à 19 h, fléchettes en main.':'Votre désinscription est enregistrée.');
+       if(veut){son('ding');const b=iBt.getBoundingClientRect();confettis(b.left+b.width/2,b.top)}})})
+   .catch(()=>{insCours=false;iRet.textContent='L\'inscription n\'a pas abouti. Vérifiez votre connexion, puis réessayez.';insEtat()})};
+ iQui.onchange=()=>{iRet.classList.remove('vu');if(iQui.value!==qui.value){qui.value=iQui.value;qui.onchange()}else insEtat();rafraichir()};
  {const base=qui.onchange;qui.onchange=function(){base.apply(this,arguments);if(iQui.value!==qui.value)iQui.value=qui.value;inscrits()}}
  // gestion des invités (organisateurs) : la clé arrive par un lien reçu par mail et reste sur l'appareil, jamais dans le site
  let CLE=lire('sem26cle'),GES=null,gFiltre='tous',gSite='',gMot='';
