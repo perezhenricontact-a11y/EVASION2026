@@ -344,6 +344,40 @@ p.nb-inscrits{margin:6px 0 0}
 .insc-form h3{margin:0 0 12px;color:var(--nuit);font-size:21px}
 .insc-form label{display:block;font-weight:600;margin-bottom:6px}
 .insc-form select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid #D9C7A3;background:#fff;margin-bottom:12px}
+/* porte d'entrée : le site est réservé aux invités */
+html.a-la-porte{overflow:hidden}
+#porte{position:fixed;inset:0;z-index:200;overflow:auto;display:grid;place-items:center;padding:22px 14px;color:var(--encre);background:linear-gradient(180deg,#F4B860 0%,#E58A4E 42%,#B5553F 70%,#3B3A4F 100%)}
+.porte-carte{width:min(100%,520px);background:var(--sable);border-radius:22px;padding:26px 24px 22px;box-shadow:0 22px 48px rgba(40,15,5,.38),inset 0 0 0 1.5px rgba(194,149,52,.55);text-align:center}
+.porte-logo{display:block;height:30px;width:auto;margin:0 auto}
+.porte-carte h1{margin:10px 0 0;font:400 clamp(40px,11vw,58px)/1.1 'Pacifico',cursive;color:var(--terre)}
+.porte-sous{margin:6px 0 0;font-weight:600;color:var(--nuit)}
+.porte-reserve{margin:16px 0 4px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #EADBBB;font-weight:600;color:var(--nuit)}
+.porte-carte label{display:block;text-align:left;font-weight:600;margin:14px 0 6px}
+.porte-carte label span{font-weight:400;color:var(--gris)}
+.porte-carte select,.porte-carte input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid #D9C7A3;background:#fff;color:var(--encre)}
+.porte-carte .btn{width:100%;justify-content:center;margin-top:16px;font-size:17px}
+.porte-carte .btn:disabled{opacity:.45;cursor:not-allowed}
+.porte-carte .lien{display:block;margin:16px auto 0;font-size:15px}
+.porte-carte h2{font-size:21px;margin:18px 0 6px;color:var(--nuit)}
+.porte-carte .aide{margin:0 0 4px}
+.porte-grille{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#porte .retour{text-align:left}
+@media(max-width:420px){.porte-grille{grid-template-columns:1fr}.porte-carte{padding:22px 18px 18px}}
+/* gestion : demandes d'ajout et ajout d'un invité */
+.g-demandes{margin:0 0 20px;padding:16px 18px;border-radius:16px;background:#FFF6E0;border:1.5px solid #E9A23B}
+.g-demandes h3,.g-ajout h3{margin:0 0 4px;font-size:18px;color:var(--nuit)}
+.g-demande{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr);gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid #F0DDB0}
+.g-demande b{display:block}.g-demande small{color:var(--gris)}
+.g-champs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g-champs input,.g-champs select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid #D9C7A3;background:#fff;min-width:0}
+.g-champs .g-pr{flex:1 1 120px}.g-champs .g-in{flex:0 0 64px;text-align:center}.g-champs .g-si{flex:1 1 130px}
+.g-ajout{margin:22px 0 0;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid #EADBBB}
+.g-note{margin:8px 0 0;font-size:14.5px;color:var(--terre);font-weight:600}
+.g-note.ok{color:#2F5A3A}
+.g-note:empty{display:none}
+.g-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#EAF3EC;color:#2F5A3A;font-size:11.5px;font-weight:700;vertical-align:2px}
+.g-qui .lien{display:block;font-size:12.5px;margin-top:2px}
+@media(max-width:760px){.g-demande{grid-template-columns:1fr}}
 .champion{position:relative;display:flex;align-items:center;gap:22px;max-width:900px;margin:38px auto 0;padding:22px 26px;border-radius:20px;color:#fff;background:radial-gradient(circle at 14% 18%,#2C5268,#1E3A4C 58%,#14283A);box-shadow:inset 0 0 0 1.5px rgba(194,149,52,.6),0 14px 26px rgba(20,30,45,.2);overflow:hidden}
 .champion.haut{max-width:none;margin:0 0 24px;padding:18px 26px}
 #v-inscrits .entete{align-items:center}
@@ -424,6 +458,35 @@ p.nb-inscrits{margin:6px 0 0}
 <symbol id="d-attention" viewBox="0 0 48 44"><path d="M24 4.5 44.5 40H3.5Z" fill="#F5C02C" stroke="#1B1512" stroke-width="3.4" stroke-linejoin="round"/><path d="M24 16v12.5" fill="none" stroke="#1B1512" stroke-width="4.2" stroke-linecap="round"/><circle cx="24" cy="34.6" r="2.5" fill="#1B1512"/></symbol>
 </defs></svg>
 
+<div id="porte" hidden>
+ <div class="porte-carte" role="dialog" aria-modal="true" aria-labelledby="porteTitre">
+  <img class="porte-logo" src="img/logo.png" alt="FORMAPELEC">
+  <h1 id="porteTitre">L'Évasion</h1>
+  <p class="porte-sous">Séminaire FORMAPELEC · 17 et 18 décembre 2026 · Serris</p>
+  <p class="porte-reserve">Ce site est réservé aux invités du séminaire.</p>
+  <div id="pEntree">
+   <label for="pQui">Qui êtes-vous ?</label>
+   <select id="pQui"><option value="">Choisir mon nom dans la liste…</option></select>
+   <button class="btn" type="button" id="pEntrer" disabled>Entrer</button>
+   <button class="lien" type="button" id="pAbsent">Je ne trouve pas mon nom dans la liste</button>
+  </div>
+  <form id="pSignal" hidden novalidate>
+   <h2>Votre nom n'est pas dans la liste ?</h2>
+   <p class="aide">Signalez-le aux organisateurs : ils vous ajoutent au plus vite. Vous pourrez entrer dès que votre nom sera dans la liste.</p>
+   <div class="porte-grille">
+    <div><label for="pPrenom">Prénom</label><input id="pPrenom" maxlength="40" autocomplete="given-name"></div>
+    <div><label for="pNom">Nom</label><input id="pNom" maxlength="40" autocomplete="family-name"></div>
+   </div>
+   <label for="pSite">Site ou société</label>
+   <select id="pSite"><option value="">Choisir…</option><option>Cachan</option><option>Dardilly</option><option>Pont-du-Château</option><option>Direction</option><option value="Invité">Invité, extérieur à FORMAPELEC</option></select>
+   <label for="pContact">Téléphone ou mail, pour vous prévenir <span>(facultatif)</span></label>
+   <input id="pContact" maxlength="80" autocomplete="off">
+   <button class="btn" type="submit" id="pEnvoyer">Prévenir les organisateurs</button>
+   <button class="lien" type="button" id="pRetour">Revenir à la liste</button>
+  </form>
+  <div class="retour" id="pMsg" aria-live="polite"></div>
+ </div>
+</div>
 <header><div class="barre"><img src="img/logo.png" alt="FORMAPELEC">
 <nav id="menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#inscrits">Inscription concours de fléchettes</a><a href="#lieux">Lieux</a><a href="#trombinoscope">Trombinoscope</a><a href="#portrait">Mon portrait</a><a href="#souvenirs">Souvenirs</a><a href="#jeux">Jeux</a><a href="#pratique">Infos pratiques</a></nav></div><svg class="fanions" aria-hidden="true" focusable="false"><rect width="100%" height="22" fill="url(#p-fil)"/><rect class="ga" width="100%" height="22" fill="url(#p-ampA)"/><rect class="gb" width="100%" height="22" fill="url(#p-ampB)"/></svg></header>
 <div class="radio" id="radio"><button id="musique" type="button" aria-pressed="false" aria-label="Lancer la musique"><span class="disque" aria-hidden="true"></span><span class="lib">Musique</span></button><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="titre-piste" id="titre"></span><button id="suiv" type="button" aria-label="Morceau suivant"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2.5v11l8-5.5zM11.5 2.5H14v11h-2.5z" fill="currentColor"/></svg></button></div>
@@ -591,6 +654,8 @@ p.nb-inscrits{margin:6px 0 0}
     <button class="btn sec" type="button" id="gDemande">Recevoir le lien d'accès par mail</button>
    </div>
    <div id="gTableau" hidden>
+    <div class="g-demandes" id="gDemandes" hidden><h3>Demandes d'ajout</h3><p class="aide">Ces personnes ne trouvent pas leur nom dans la liste. « Ajouter à la liste » les inscrit parmi les invités : elles peuvent alors entrer sur le site.</p><div id="gDemListe"></div></div>
+    <p class="g-note" id="gDemNote" aria-live="polite"></p>
     <div class="compteurs">
      <div><b id="gNbInv">0</b><span data-un="invité" data-pl="invités">invités</span></div>
      <div><b id="gNbFl">0</b><span data-un="inscrit aux fléchettes" data-pl="inscrits aux fléchettes">inscrit aux fléchettes</span></div>
@@ -611,6 +676,9 @@ p.nb-inscrits{margin:6px 0 0}
      <a class="btn sec petit" id="gFeuille" target="_blank" rel="noopener" hidden>Ouvrir la feuille Google</a>
      <button class="lien" type="button" id="gFermer">Fermer la gestion sur cet appareil</button>
     </div>
+    <div class="g-ajout"><h3>Ajouter un invité</h3><p class="aide">Pour un oubli dans la liste : la personne pourra entrer sur le site aussitôt. Sur le site, seuls son prénom et l'initiale de son nom apparaissent.</p>
+     <div class="g-champs"><input class="g-pr" id="gaPrenom" placeholder="Prénom" maxlength="30" aria-label="Prénom"><input class="g-in" id="gaIni" placeholder="N." maxlength="3" aria-label="Initiale du nom"><select class="g-si" id="gaSite" aria-label="Site"><option value="">Site…</option></select><button class="btn petit" type="button" id="gaBouton">Ajouter</button></div>
+     <p class="g-note" id="gaNote" aria-live="polite"></p></div>
    </div>
   </div>
  </div>
@@ -746,13 +814,17 @@ p.nb-inscrits{margin:6px 0 0}
 
 <div id="loupe" role="dialog" aria-modal="true" aria-label="Portrait agrandi" hidden><figure><img id="loupeImg" alt=""><figcaption id="loupeNom"></figcaption></figure><button type="button" id="loupeFermer" aria-label="Fermer">×</button></div>
 <script>
-const PRESENTS=[{"p": "Abdel", "i": "A", "s": "Cachan"}, {"p": "Taïeb", "i": "A", "s": "Cachan"}, {"p": "Muriel", "i": "B", "s": "Cachan"}, {"p": "Mathilde", "i": "B", "s": "Dardilly"}, {"p": "Arnaud", "i": "B", "s": "Direction", "t": "Président"}, {"p": "Jacques", "i": "B", "s": "Cachan"}, {"p": "Jean-Baptiste", "i": "B", "s": "Dardilly"}, {"p": "Jean-Philippe", "i": "C", "s": "Pont-du-Château"}, {"p": "Vijitha", "i": "C", "s": "Cachan"}, {"p": "Guillaume", "i": "D", "s": "Dardilly"}, {"p": "Christophe", "i": "D", "s": "Cachan"}, {"p": "Arik", "i": "E", "s": "Cachan"}, {"p": "Eva", "i": "F", "s": "Cachan"}, {"p": "Chris", "i": "F", "s": "Pont-du-Château"}, {"p": "Cyril", "i": "F", "s": "Dardilly"}, {"p": "Patrick", "i": "G", "s": "Pont-du-Château"}, {"p": "Esteban", "i": "G", "s": "Dardilly"}, {"p": "David", "i": "G", "s": "Cachan"}, {"p": "Yannick", "i": "G", "s": "Cachan"}, {"p": "Ludovic", "i": "G", "s": "Pont-du-Château"}, {"p": "Sylviane", "i": "H", "s": "Cachan"}, {"p": "Céline", "i": "H", "s": "Dardilly"}, {"p": "Christophe", "i": "L", "s": "Cachan"}, {"p": "Hervé", "i": "L", "s": "Pont-du-Château"}, {"p": "Pauline", "i": "M", "s": "Pont-du-Château"}, {"p": "Maxime", "i": "M", "s": "Pont-du-Château"}, {"p": "Fayçal", "i": "M", "s": "Cachan"}, {"p": "Henri", "i": "P", "s": "Direction", "t": "Directeur général"}, {"p": "Quentin", "i": "R", "s": "Pont-du-Château"}, {"p": "Lucas", "i": "R", "s": "Pont-du-Château"}, {"p": "Pieric", "i": "R", "s": "Dardilly"}, {"p": "Aurélie", "i": "S", "s": "Pont-du-Château"}, {"p": "François", "i": "V", "s": "Cachan"}, {"p": "Benoit", "i": "V", "s": "Cachan"}, {"p": "Daniela", "i": "V", "s": "Pont-du-Château"}, {"p": "Emeline", "i": "V", "s": "Cachan"}, {"p": "Pascal", "i": "H", "s": "Pont-du-Château", "t": "Pont-du-Château · soirée"}, {"p": "Frédéric", "i": "B", "s": "Invité"}];
+const PRESENTS=[{"p": "Abdel", "i": "A", "s": "Cachan"}, {"p": "Taïeb", "i": "A", "s": "Cachan"}, {"p": "Muriel", "i": "B", "s": "Cachan"}, {"p": "Mathilde", "i": "B", "s": "Dardilly"}, {"p": "Arnaud", "i": "B", "s": "Direction", "t": "Président"}, {"p": "Jacques", "i": "B", "s": "Cachan"}, {"p": "Jean-Baptiste", "i": "B", "s": "Dardilly"}, {"p": "Jean-Philippe", "i": "C", "s": "Pont-du-Château"}, {"p": "Vijitha", "i": "C", "s": "Cachan"}, {"p": "Guillaume", "i": "D", "s": "Dardilly"}, {"p": "Christophe", "i": "D", "s": "Cachan"}, {"p": "Arik", "i": "E", "s": "Cachan"}, {"p": "Eva", "i": "F", "s": "Cachan"}, {"p": "Chris", "i": "F", "s": "Pont-du-Château"}, {"p": "Cyril", "i": "F", "s": "Dardilly"}, {"p": "Patrick", "i": "G", "s": "Pont-du-Château"}, {"p": "Esteban", "i": "G", "s": "Dardilly"}, {"p": "David", "i": "G", "s": "Cachan"}, {"p": "Yannick", "i": "G", "s": "Cachan"}, {"p": "Ludovic", "i": "G", "s": "Pont-du-Château"}, {"p": "Sylviane", "i": "H", "s": "Cachan"}, {"p": "Céline", "i": "H", "s": "Dardilly"}, {"p": "Christophe", "i": "L", "s": "Cachan"}, {"p": "Hervé", "i": "L", "s": "Pont-du-Château"}, {"p": "Pauline", "i": "M", "s": "Pont-du-Château"}, {"p": "Maxime", "i": "M", "s": "Pont-du-Château"}, {"p": "Fayçal", "i": "M", "s": "Cachan"}, {"p": "Henri", "i": "P", "s": "Direction", "t": "Directeur général"}, {"p": "Quentin", "i": "R", "s": "Pont-du-Château"}, {"p": "Lucas", "i": "R", "s": "Pont-du-Château"}, {"p": "Pieric", "i": "R", "s": "Dardilly"}, {"p": "Aurélie", "i": "S", "s": "Pont-du-Château"}, {"p": "François", "i": "V", "s": "Cachan"}, {"p": "Benoit", "i": "V", "s": "Cachan"}, {"p": "Daniela", "i": "V", "s": "Pont-du-Château"}, {"p": "Emeline", "i": "V", "s": "Cachan"}, {"p": "Pascal", "i": "H", "s": "Pont-du-Château", "t": "Pont-du-Château · soirée"}, {"p": "Frédéric", "i": "B", "s": "Invité"}, {"p": "Sonia", "i": "D", "s": "Invité"}, {"p": "Hervé", "i": "J", "s": "Invité"}];
 const ENVOI_URL="https://script.google.com/macros/s/AKfycbxJYdbe-s6pZ6D90csvvSL902pIOd4Ud0C6HDzCzEUguEtFnY6PONCCc_UMoA7K4eVS/exec"; // adresse de l'application Web Google (Apps Script) : à renseigner pour l'envoi automatique
+// invités ajoutés après coup par les organisateurs : ils arrivent avec les données en direct, et l'appareil s'en souvient d'une visite à l'autre
+const BASE=PRESENTS.length;let plusSig='[]';
+function plusPose(l){PRESENTS.length=BASE;(Array.isArray(l)?l:[]).forEach(x=>{if(x&&typeof x.p==='string'&&typeof x.i==='string'&&x.p&&x.i&&!PRESENTS.some(y=>y.p===x.p&&y.i===x.i))PRESENTS.push({p:x.p,i:x.i,s:typeof x.s==='string'&&x.s?x.s:'Invité',plus:true})})}
+try{const c=localStorage.getItem('sem26plus');if(c){plusPose(JSON.parse(c));plusSig=c}}catch(_){}
 const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pieric-r.jpg", "Pascal|H": "img/trombi/pascal-h.jpg", "Henri|P": "img/trombi/henri-p.jpg", "Christophe|L": "img/trombi/christophe-l.jpg", "Abdel|A": "img/trombi/abdel-a.jpg", "Arik|E": "img/trombi/arik-e.jpg", "Aurélie|S": "img/trombi/aurelie-s.jpg", "Benoit|V": "img/trombi/benoit-v.jpg", "Céline|H": "img/trombi/celine-h.jpg", "Chris|F": "img/trombi/chris-f.jpg", "Christophe|D": "img/trombi/christophe-d.jpg", "Jacques|B": "img/trombi/jacques-b.jpg", "Daniela|V": "img/trombi/daniela-v.jpg", "David|G": "img/trombi/david-g.jpg", "Emeline|V": "img/trombi/emeline-v.jpg", "Esteban|G": "img/trombi/esteban-g.jpg", "Eva|F": "img/trombi/eva-f.jpg", "Fayçal|M": "img/trombi/faycal-m.jpg", "François|V": "img/trombi/francois-v.jpg", "Cyril|F": "img/trombi/cyril-f.jpg", "Guillaume|D": "img/trombi/guillaume-d.jpg", "Hervé|L": "img/trombi/herve-l.jpg", "Yannick|G": "img/trombi/yannick-g.jpg", "Jean-Baptiste|B": "img/trombi/jean-baptiste-b.jpg", "Jean-Philippe|C": "img/trombi/jean-philippe-c.jpg", "Lucas|R": "img/trombi/lucas-r.jpg", "Ludovic|G": "img/trombi/ludovic-g.jpg", "Mathilde|B": "img/trombi/mathilde-b.jpg", "Maxime|M": "img/trombi/maxime-m.jpg", "Frédéric|B": "img/trombi/frederic-b.jpg", "Muriel|B": "img/trombi/muriel-b.jpg", "Patrick|G": "img/trombi/patrick-g.jpg", "Pauline|M": "img/trombi/pauline-m.jpg", "Quentin|R": "img/trombi/quentin-r.jpg", "Sylviane|H": "img/trombi/sylviane-h.jpg", "Taïeb|A": "img/trombi/taieb-a.jpg", "Vijitha|C": "img/trombi/vijitha-c.jpg"};
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261201-101432';
+ const VERSION='20261201-111823';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
@@ -802,7 +874,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  // les navigateurs interdisent le son avant un premier geste : la musique part donc au premier clic ou au premier toucher, sans rien demander
  let auto=true,essai=false;
  function fini(){auto=false;['click','touchend'].forEach(t=>document.removeEventListener(t,geste,true))}
- function geste(e){if(!auto)return;if(e.target.closest&&e.target.closest('#radio')){fini();return}if(essai)return;essai=true;joue().then(fini).catch(()=>{essai=false})}
+ function geste(e){if(!auto)return;if(e.target.closest&&e.target.closest('#porte')&&e.target.id!=='pEntrer')return;if(e.target.closest&&e.target.closest('#radio')){fini();return}if(essai)return;essai=true;joue().then(fini).catch(()=>{essai=false})}
  ['click','touchend'].forEach(t=>document.addEventListener(t,geste,true));
  // trombinoscope
  const sites=['Tous','Cachan','Dardilly','Pont-du-Château','Direction','Invité'],fl=document.getElementById('filtres'),tb=document.getElementById('trombi');let filtre='Tous';
@@ -814,8 +886,16 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  sites.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.className=s===filtre?'on':'';b.onclick=()=>{filtre=s;[...fl.children].forEach(c=>c.classList.toggle('on',c===b));dessine()};fl.appendChild(b)});
  dessine();
  if(HONNEUR.length){document.getElementById('honneurBloc').style.display='block';document.getElementById('honneur').innerHTML=HONNEUR.map((h,i)=>'<div class="vignette" style="--r:'+((i*29)%5-2)+'deg"><div class="ph"><img src="'+h.photo+'" alt=""></div><b>'+h.nom+'</b><small>'+(h.titre||'')+'</small></div>').join('')}
+ // les listes de noms (« Qui êtes-vous ? ») : refaites quand un invité est ajouté ou retiré en cours de route
+ function optionsNoms(sel){const v=sel.value;while(sel.options.length>1)sel.remove(1);
+  PRESENTS.slice().sort((a,b)=>a.p.localeCompare(b.p,'fr')||a.i.localeCompare(b.i,'fr')).forEach(x=>sel.add(new Option(x.p+' '+x.i+'. — '+(x.t||x.s),x.p+'|'+x.i)));
+  sel.value=v;if(sel.value!==v)sel.value=''}
+ function plusRecu(l){if(!Array.isArray(l))return;const sg=JSON.stringify(l);if(sg===plusSig)return;plusSig=sg;plusPose(l);ecrire('sem26plus',sg);listes()}
+ function listes(){['qui','iQui','sQui','pQui'].forEach(i=>optionsNoms(document.getElementById(i)));
+  document.getElementById('nbPres').textContent=PRESENTS.filter(x=>x.s!=='Invité').length;dessine();
+  if(qui.value!==(MOI||''))qui.onchange();else{inscrits();porteEtat()}}   // si le nom retenu a quitté la liste : retour à la porte
  // atelier portrait : le nom, le texte pour l'IA, l'import, l'autorisation
- const qui=document.getElementById('qui');PRESENTS.slice().sort((a,b)=>a.p.localeCompare(b.p,'fr')).forEach(x=>qui.add(new Option(x.p+' '+x.i+'. — '+(x.t||x.s),x.p+'|'+x.i)));
+ const qui=document.getElementById('qui');optionsNoms(qui);
  // texte tiré du « prompt universel » de la mémoire « Les voyageurs et les caravanes » (portrait individuel, format carré)
  const OPT={flechettes:"une cible de fléchettes et des fléchettes",trophee:"un trophée",guitare:"une guitare"};
  const choix=new Set();let portrait=null;
@@ -871,7 +951,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  // photos envoyées (application Google)
  // données en direct : portraits envoyés, derniers portraits, inscrits au concours de fléchettes
  const PHOTOS0=Object.assign({},PHOTOS);let signature='';
- function applique(d){if(!d||!d.photos)return;FLECHES=d.fleches||[];
+ function applique(d){if(!d||!d.photos)return;plusRecu(d.plus);FLECHES=d.fleches||[];
   const sg=JSON.stringify([d.photos,d.recents]);
   if(sg!==signature){signature=sg;for(const k in PHOTOS)delete PHOTOS[k];Object.assign(PHOTOS,PHOTOS0,d.photos);dessine();recents(d.recents||[])}
   inscrits();const x=MOI&&PRESENTS.find(y=>y.p+'|'+y.i===MOI);if(x)bienvenue(x)}
@@ -976,7 +1056,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  (function(){
   const MAXP=10,MAXV=2,MAXMO=20,sel=document.getElementById('sQui'),fic=document.getElementById('sFic'),acc=document.getElementById('sAccord'),bt=document.getElementById('sEnvoyer'),ret=document.getElementById('sRetour'),reste=document.getElementById('sReste'),gal=document.getElementById('galerie'),vide=document.getElementById('sVide');
   let LISTE=[],filtre='tout',charge=false;
-  PRESENTS.slice().sort((a,b)=>a.p.localeCompare(b.p,'fr')).forEach(x=>sel.add(new Option(x.p+' '+x.i+'. — '+(x.t||x.s),x.p+'|'+x.i)));
+  optionsNoms(sel);
   if(MOI)sel.value=MOI;
   const nom=k=>{const x=PRESENTS.find(y=>y.p+'|'+y.i===k);return x?x.p+' '+x.i+'.':''};
   const compte=(k,t)=>LISTE.filter(e=>e.qui===k&&e.type===t).length;
@@ -1036,7 +1116,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  const SITES=['Cachan','Dardilly','Pont-du-Château','Direction','Invité'];
  let insCours=false,insFrais=null;
  const iQui=document.getElementById('iQui'),iBt=document.getElementById('iBouton'),iEt=document.getElementById('iEtat'),iRet=document.getElementById('iRetour');
- PRESENTS.slice().sort((a,b)=>a.p.localeCompare(b.p,'fr')).forEach(x=>iQui.add(new Option(nomDe(x)+' — '+(x.t||x.s),cleDe(x))));
+ optionsNoms(iQui);
  function pastille(x){const s=cree('span','pastille'),ph=PHOTOS[cleDe(x)];if(ph){const im=cree('img');im.src=ph;im.alt='';im.loading='lazy';s.appendChild(im)}else s.textContent=x.p[0]+x.i;return s}
  function inscrits(){const l=FLECHES.map(f=>parCle(f.qui)).filter(Boolean),n=l.length;
   document.querySelectorAll('.nb-inscrits').forEach(e=>e.textContent=n?n+(n>1?' inscrits':' inscrit'):'inscriptions ouvertes');
@@ -1079,12 +1159,15 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  let CLE=lire('sem26cle'),GES=null,gFiltre='tous',gSite='',gMot='';
  const gPorte=document.getElementById('gPorte'),gTab=document.getElementById('gTableau'),gMsg=document.getElementById('gMsg');
  SITES.forEach(s=>document.getElementById('gSite').add(new Option(s,s)));
- function gesCharge(o){if(!CLE||!ENVOI_URL){gesDessine();return Promise.resolve()}gMsg.textContent='Chargement…';
+ const GERR={existe:'Ce prénom avec cette initiale est déjà dans la liste : ajoutez une lettre à l\'initiale (par exemple « Du »).',nom:'Prénom ou initiale à corriger : un prénom, puis 1 à 3 lettres pour l\'initiale.',site:'Choisissez un site.',ligne:'Cette demande a déjà été traitée.',fixe:'Cet invité fait partie de la liste de départ : il ne se retire pas d\'ici.'};
+ const nomCle=k=>{const t=String(k).split('|');return t[0]+' '+t[1]+'.'};
+ function gesNote(id,x,texte){const e=document.getElementById(id);e.classList.toggle('ok',!!(x&&x.ok));e.textContent=x&&x.ok?texte:(GERR[x&&x.erreur]||(x?'Cette action a été refusée.':'Connexion impossible pour le moment. Réessayez dans un instant.'))}
+ function gesCharge(o){if(!CLE||!ENVOI_URL){gesDessine();return Promise.resolve(null)}gMsg.textContent='Chargement…';
   return envoi(Object.assign({action:'gestion',cle:CLE,op:'etat'},o)).then(r=>{
-    if(r&&r.ok){GES=r;gMsg.textContent='';if(o)rafraichir()}
+    if(r&&r.ok){GES=r;gMsg.textContent='';plusRecu(r.plus);if(o)rafraichir()}
     else if(r&&r.erreur==='cle'){CLE=null;GES=null;try{localStorage.removeItem('sem26cle')}catch(_){}gMsg.textContent='Ce lien d\'organisateur n\'est plus valable : demandez-en un nouveau ci-dessous.'}
-    else gMsg.textContent='Cette action a été refusée.';
-    gesDessine()}).catch(()=>{gMsg.textContent='Connexion impossible pour le moment. Réessayez dans un instant.';gesDessine()})}
+    else gMsg.textContent=GERR[r&&r.erreur]||'Cette action a été refusée.';
+    gesDessine();return r}).catch(()=>{gMsg.textContent='Connexion impossible pour le moment. Réessayez dans un instant.';gesDessine();return null})}
  function deuxTemps(b,libelle,action){b.onclick=()=>{if(b.dataset.pret){action();return}b.dataset.pret='1';const t=b.textContent;b.textContent=libelle;b.classList.add('rouge');
   setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.pret;b.textContent=t;b.classList.remove('rouge')}},4000)}}
  function gesDessine(){const ouvert=!!(CLE&&GES);gPorte.hidden=ouvert;gTab.hidden=!ouvert;if(!ouvert)return;
@@ -1093,9 +1176,23 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   let l=inv.filter(i=>(!gSite||i.x.s===gSite)&&(!gMot||norm(nomDe(i.x)).includes(norm(gMot))));
   if(gFiltre==='inscrits')l=l.filter(i=>i.fleches).sort((a,b)=>a.fleches<b.fleches?-1:1);
   else{if(gFiltre==='non')l=l.filter(i=>!i.fleches);else if(gFiltre==='portrait')l=l.filter(i=>i.photo);else if(gFiltre==='sans')l=l.filter(sans);l.sort((a,b)=>a.x.p.localeCompare(b.x.p,'fr'))}
+  // demandes d'ajout : personnes qui ont signalé, à la porte du site, que leur nom manque dans la liste
+  const dem=GES.signalements||[],ld=document.getElementById('gDemListe');document.getElementById('gDemandes').hidden=!dem.length;ld.textContent='';
+  dem.forEach(s=>{const r=cree('div','g-demande'),a=cree('div'),c=cree('div','g-champs');
+   a.appendChild(cree('b',null,s.prenom+' '+s.nom));a.appendChild(cree('small',null,[s.site,s.contact,'demande '+quand(s.date)].filter(Boolean).join(' · ')));
+   const ip=cree('input','g-pr'),ii=cree('input','g-in'),is=cree('select','g-si');ip.value=s.prenom;ip.maxLength=30;ip.setAttribute('aria-label','Prénom de '+s.prenom+' '+s.nom);
+   ii.value=((s.nom||'').match(/\p{L}/u)||[''])[0].toUpperCase();ii.maxLength=3;ii.setAttribute('aria-label','Initiale du nom de '+s.prenom+' '+s.nom);
+   SITES.forEach(x=>is.add(new Option(x,x)));is.value=SITES.includes(s.site)?s.site:'Invité';is.setAttribute('aria-label','Site de '+s.prenom+' '+s.nom);
+   const ba=cree('button','btn petit','Ajouter à la liste'),be=cree('button','btn sec petit','Écarter');ba.type=be.type='button';
+   ba.setAttribute('aria-label','Ajouter '+s.prenom+' '+s.nom+' à la liste');be.setAttribute('aria-label','Écarter la demande de '+s.prenom+' '+s.nom);
+   ba.onclick=()=>{ba.disabled=true;gesCharge({op:'ajouter',prenom:ip.value.trim(),initiale:ii.value.trim(),site:is.value,ligne:s.ligne,date:s.date}).then(x=>gesNote('gDemNote',x,x&&x.ajoute?nomCle(x.ajoute)+' est dans la liste : cette personne peut maintenant entrer sur le site.':''))};
+   deuxTemps(be,'Confirmer',()=>{be.disabled=true;gesCharge({op:'ecarter',ligne:s.ligne,date:s.date}).then(x=>gesNote('gDemNote',x,'Demande écartée.'))});
+   [ip,ii,is,ba,be].forEach(e=>c.appendChild(e));r.appendChild(a);r.appendChild(c);ld.appendChild(r)});
   const T=document.getElementById('gTable');T.textContent='';
   const tete=cree('div','g-ligne g-tete');['Invité','Concours de fléchettes','Portrait','Souvenirs'].forEach(t=>tete.appendChild(cree('div',null,t)));T.appendChild(tete);
   l.forEach(i=>{const r=cree('div','g-ligne'),q=cree('div','g-qui'),d=cree('div');q.appendChild(pastille(i.x));d.appendChild(cree('b',null,nomDe(i.x)));d.appendChild(cree('small',null,i.x.t||i.x.s));q.appendChild(d);r.appendChild(q);
+   if(i.ajout){d.firstChild.appendChild(cree('span','g-tag','ajouté'));const bx=cree('button','lien','Retirer de la liste');bx.type='button';bx.setAttribute('aria-label','Retirer '+nomDe(i.x)+' de la liste des invités');
+    deuxTemps(bx,'Confirmer le retrait',()=>{bx.disabled=true;gesCharge({op:'retirerInvite',qui:i.qui})});d.appendChild(bx)}
    const f=cree('div','g-cel');f.dataset.t='Fléchettes';f.appendChild(cree('span',i.fleches?'oui':'non',i.fleches?'Inscrit '+quand(i.fleches):'Non inscrit'));
    const bf=cree('button','btn sec petit',i.fleches?'Désinscrire':'Inscrire');bf.type='button';bf.setAttribute('aria-label',(i.fleches?'Désinscrire ':'Inscrire ')+nomDe(i.x));
    bf.onclick=()=>{bf.disabled=true;gesCharge({op:i.fleches?'desinscrire':'inscrire',qui:i.qui})};f.appendChild(bf);r.appendChild(f);
@@ -1107,6 +1204,10 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   if(!l.length)T.appendChild(cree('div','g-ligne g-vide','Aucun invité ne correspond à ce filtre.'));
   pose('gCompte',l.length+(l.length>1?' invités affichés':' invité affiché')+' sur '+inv.length+'.');
   const lf=document.getElementById('gFeuille');if(GES.feuille){lf.href=GES.feuille;lf.hidden=false}else lf.hidden=true}
+ SITES.forEach(s=>document.getElementById('gaSite').add(new Option(s,s)));
+ document.getElementById('gaBouton').onclick=e=>{const b=e.currentTarget,p=document.getElementById('gaPrenom'),i=document.getElementById('gaIni');b.disabled=true;
+  gesCharge({op:'ajouter',prenom:p.value.trim(),initiale:i.value.trim(),site:document.getElementById('gaSite').value}).then(x=>{b.disabled=false;if(x&&x.ok){p.value='';i.value=''}
+   gesNote('gaNote',x,x&&x.ajoute?nomCle(x.ajoute)+' est dans la liste : cette personne peut maintenant entrer sur le site.':'')})};
  document.getElementById('gMot').oninput=e=>{gMot=e.target.value;gesDessine()};
  document.getElementById('gSite').onchange=e=>{gSite=e.target.value;gesDessine()};
  document.getElementById('gFiltre').onchange=e=>{gFiltre=e.target.value;gesDessine()};
@@ -1128,7 +1229,43 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  function insVue(){if(location.hash!=='#inscrits')return;if(iQui.value!==qui.value)iQui.value=qui.value;insEtat();rafraichir();if(CLE)gesCharge();else gesDessine()}
  addEventListener('hashchange',insVue);
  setInterval(()=>{if(location.hash==='#inscrits'&&!document.hidden)rafraichir()},60000);
- iQui.value=qui.value;inscrits();gesDessine();
+ // porte d'entrée : le site est réservé aux invités. Sans nom reconnu dans la liste, on reste à la porte ;
+ // une personne absente de la liste peut seulement le signaler aux organisateurs, qui l'ajoutent depuis la gestion.
+ const CONTACT='perez.henri.contact@gmail.com';
+ const porte=document.getElementById('porte'),pQui=document.getElementById('pQui'),pEntrer=document.getElementById('pEntrer'),pEntree=document.getElementById('pEntree'),pSignal=document.getElementById('pSignal'),pMsg=document.getElementById('pMsg');
+ let porteTic=null,porteVu=false;
+ function porteVue(signal){pEntree.hidden=signal;pSignal.hidden=!signal;if(signal)document.getElementById('pPrenom').focus()}
+ function porteEtat(){const dedans=!!(MOI&&parCle(MOI));
+  if(!porteVu||porte.hidden!==dedans){porteVu=true;porte.hidden=dedans;document.documentElement.classList.toggle('a-la-porte',!dedans);
+   [...document.body.children].forEach(e=>{if(e!==porte&&e.tagName!=='SCRIPT')e.inert=!dedans});
+   clearInterval(porteTic);porteTic=null;
+   if(!dedans){pQui.value='';pEntrer.disabled=true;porteVue(false);pMsg.classList.remove('vu');window.scrollTo(0,0);
+    porteTic=setInterval(()=>{if(!document.hidden)rafraichir()},30000)}}   // la liste se remet à jour toute seule tant qu'on attend à la porte
+  if(!dedans)porteAttente()}
+ // une demande d'ajout est en attente sur cet appareil : on le rappelle, et on repère le nom dès qu'il arrive dans la liste
+ function porteAttente(){let s=null;try{s=JSON.parse(lire('sem26signal')||'null')}catch(_){}
+  if(!s||!s.p||!s.n)return;
+  const x=PRESENTS.find(y=>y.plus&&norm(y.p)===norm(s.p)&&norm(s.n).startsWith(norm(y.i)));
+  pMsg.classList.add('vu');
+  if(x){if(!pQui.value){pQui.value=cleDe(x);pEntrer.disabled=!pQui.value}pMsg.textContent='Bonne nouvelle, '+x.p+' : votre nom est maintenant dans la liste. Il ne reste qu\'à entrer.'}
+  else pMsg.textContent='Votre demande, envoyée '+quand(s.d)+', est entre les mains des organisateurs. Dès que votre nom est ajouté, il apparaît dans la liste ci-dessus.'}
+ pQui.onchange=()=>{pEntrer.disabled=!pQui.value};
+ pEntrer.onclick=()=>{if(!pQui.value||!parCle(pQui.value))return;try{localStorage.removeItem('sem26signal')}catch(_){}qui.value=pQui.value;qui.onchange()};
+ document.getElementById('pAbsent').onclick=()=>{pMsg.classList.remove('vu');porteVue(true)};
+ document.getElementById('pRetour').onclick=()=>{porteVue(false);porteAttente();rafraichir()};
+ pSignal.onsubmit=e=>{e.preventDefault();const v=i=>document.getElementById(i).value.trim(),maj1=t=>t.charAt(0).toUpperCase()+t.slice(1),p=maj1(v('pPrenom')),n=maj1(v('pNom')),bt=document.getElementById('pEnvoyer');
+  pMsg.classList.add('vu');
+  if(p.length<2||n.length<2){pMsg.textContent='Indiquez votre prénom et votre nom.';return}
+  if(!ENVOI_URL){pMsg.textContent='Le signalement se fait sur le site public.';return}
+  bt.disabled=true;pMsg.textContent='Envoi en cours…';
+  envoi({action:'signalement',prenom:p,nom:n,site:v('pSite'),contact:v('pContact')}).then(r=>{bt.disabled=false;
+    if(r&&r.ok){ecrire('sem26signal',JSON.stringify({p:p,n:n,d:new Date().toISOString()}));porteVue(false);
+     pMsg.textContent=(r.deja?'Votre demande d\'aujourd\'hui est déjà enregistrée, '+p+'. ':'Merci '+p+' : les organisateurs sont prévenus. ')+'Dès que votre nom est ajouté, il apparaît dans la liste ci-dessus : revenez alors sur cette page pour entrer.'}
+    else pMsg.textContent=r&&r.erreur==='trop'?'Trop de demandes aujourd\'hui. Écrivez aux organisateurs : '+CONTACT+'.':'Votre demande n\'a pas pu être enregistrée. Vérifiez votre prénom et votre nom, puis réessayez.'})
+   .catch(()=>{bt.disabled=false;pMsg.textContent='L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez aux organisateurs : '+CONTACT+'.'})};
+ {const base=qui.onchange;qui.onchange=function(){base.apply(this,arguments);porteEtat()}}
+ optionsNoms(pQui);
+ iQui.value=qui.value;inscrits();gesDessine();porteEtat();
  if(depart==='inscrits'){insVue();if(CLE)setTimeout(()=>document.getElementById('gestion').scrollIntoView({block:'start'}),450)}
 })();
 </script></body></html>
