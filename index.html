@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'Évasion — Séminaire FORMAPELEC 2026</title><meta name="description" content="Séminaire de fin d'année FORMAPELEC, 17 et 18 décembre 2026 à Serris : programme, lieux, trombinoscope et jeux."><meta property="og:type" content="website"><meta property="og:title" content="L'Évasion — Séminaire FORMAPELEC 2026"><meta property="og:description" content="17 et 18 décembre 2026 à Serris : programme, lieux, trombinoscope et jeux."><meta property="og:image" content="https://perezhenricontact-a11y.github.io/EVASION2026/img/partage.jpg"><meta property="og:url" content="https://perezhenricontact-a11y.github.io/EVASION2026/"><link rel="icon" href="img/icone.png">
+<meta http-equiv="Cache-Control" content="no-cache"><title>L'Évasion — Séminaire FORMAPELEC 2026</title><meta name="description" content="Séminaire de fin d'année FORMAPELEC, 17 et 18 décembre 2026 à Serris : programme, lieux, trombinoscope et jeux."><meta property="og:type" content="website"><meta property="og:title" content="L'Évasion — Séminaire FORMAPELEC 2026"><meta property="og:description" content="17 et 18 décembre 2026 à Serris : programme, lieux, trombinoscope et jeux."><meta property="og:image" content="https://perezhenricontact-a11y.github.io/EVASION2026/img/partage.jpg"><meta property="og:url" content="https://perezhenricontact-a11y.github.io/EVASION2026/"><link rel="icon" href="img/icone.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root{--or:#C29534;--lum:#F6EBD5;--acc:#C29534;--acc2:#C8553D;--nuit:#1E3A4C;--terre:#C8553D;--sable:#F6EBD5;--soleil:#E9A23B;--olive:#6B8F71;--encre:#2A2420;--gris:#6E655C}
@@ -567,8 +567,10 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   vues.forEach(v=>document.getElementById('v-'+v).classList.toggle('actif',v===h));
   document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+h));window.scrollTo(0,0);}
  // à l'ouverture, on arrive toujours sur l'accueil
- if(location.hash&&location.hash!=='#accueil')history.replaceState(null,'',location.pathname+location.search+'#accueil');
- addEventListener('hashchange',montrer);montrer();
+ try{history.scrollRestoration='manual'}catch(_){}
+ history.replaceState(null,'',location.pathname+location.search+'#accueil');
+ addEventListener('pageshow',e=>{if(e.persisted){if(location.hash!=='#accueil')location.hash='#accueil';scrollTo(0,0)}});
+ addEventListener('hashchange',montrer);montrer();scrollTo(0,0);
  const cible=new Date('2026-12-17T12:00:00+01:00').getTime(),rb=document.getElementById('rebours');
  function tic(){let d=Math.max(0,cible-Date.now())/1000;const j=Math.floor(d/86400),h=Math.floor(d%86400/3600),m=Math.floor(d%3600/60),s=Math.floor(d%60);
   rb.innerHTML=[[j,'jours'],[h,'heures'],[m,'min'],[s,'s']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');}
