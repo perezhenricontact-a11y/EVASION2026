@@ -515,7 +515,7 @@ p.nb-inscrits{margin:6px 0 0}
      <figcaption><b>Tonito Gypsy</b><small>et son fils · guitares · 18 h et 22 h</small></figcaption>
     </figure>
    </div>
-   <div class="champion"><svg class="cible" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="champ-texte"><span class="et">Avec l'un des plus grands champions de fléchettes</span><div class="duo-noms"><div><h3>Kevin Maronne</h3><p class="palmares">Champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur »</blockquote></div><div><h3>Brandon Falck</h3><blockquote>« Mon ami et coach »</blockquote></div></div><cite>Henri P.</cite></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
+   <div class="champion"><svg class="cible" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="champ-texte"><span class="et">Avec l'un des plus grands champions de fléchettes</span><div class="duo-noms"><div><h3>Kevin Maronne</h3><p class="palmares">Champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur »</blockquote></div><div><h3>Brandon Falck</h3><p class="palmares">Coach et champion de pétanque</p><blockquote>« Mon ami et coach »</blockquote></div></div><cite>Henri P.</cite></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
    <a class="joueurs" href="#inscrits"><span class="pile" id="aPile"></span><b id="aTexte">Concours de fléchettes : les inscriptions sont ouvertes</b><span class="btn petit" id="aBouton">Je m'inscris</span></a>
    <p class="suite"><a class="btn" href="#programme">Tout le programme</a> <a class="btn sec" href="#jeux">Je m'échauffe aux fléchettes</a></p>
    <div class="mascotte">
@@ -564,7 +564,7 @@ p.nb-inscrits{margin:6px 0 0}
  <div class="cadre">
   <div class="entete"><div><span class="et">Jeudi 17 décembre · 19 h</span><h2>Inscription au concours de fléchettes</h2>
   <p class="chapo">Un concours par équipes de site, animé par Kevin Maronne et Brandon Falck, avec une finale à 21 h 30. Inscrivez-vous en deux clics : la liste des joueurs se met à jour toute seule.</p></div><figure class="cadre-bois photo-insc"><img src="img/go/animateurs-trio.jpg" alt="Trois voyageurs, pouces levés, devant la cible du concours sous l'enseigne « Les Couz's Robin des Caravanes »" width="1200" height="900"></figure></div>
-  <div class="champion haut"><svg class="cible" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="champ-texte"><span class="et">Avec l'un des plus grands champions de fléchettes</span><div class="duo-noms"><div><h3>Kevin Maronne</h3><p class="palmares">Champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur »</blockquote></div><div><h3>Brandon Falck</h3><blockquote>« Mon ami et coach »</blockquote></div></div><cite>Henri P.</cite></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
+  <div class="champion haut"><svg class="cible" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="champ-texte"><span class="et">Avec l'un des plus grands champions de fléchettes</span><div class="duo-noms"><div><h3>Kevin Maronne</h3><p class="palmares">Champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur »</blockquote></div><div><h3>Brandon Falck</h3><p class="palmares">Coach et champion de pétanque</p><blockquote>« Mon ami et coach »</blockquote></div></div><cite>Henri P.</cite></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
   <div class="insc">
    <div class="insc-form">
     <h3>Je m'inscris</h3>
@@ -752,7 +752,7 @@ const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pie
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261201-101002';
+ const VERSION='20261201-101432';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
