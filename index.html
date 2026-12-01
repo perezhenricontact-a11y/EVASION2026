@@ -55,7 +55,7 @@ h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px;color:var(--nuit)}
 @keyframes cahot{to{transform:translateY(-2px)}}
 .note{position:absolute;font-size:26px;color:#FFE6A8;opacity:0;animation:note 7s linear infinite}
 @keyframes note{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-220px) rotate(25deg)}}
-.heros .contenu{position:relative;z-index:3;max-width:1160px;margin:0 auto;width:100%;padding:34px 18px 190px}
+.heros .contenu{position:relative;z-index:3;max-width:1160px;margin:0 auto;width:100%;padding:22px 18px 190px}
 .heros .logo{height:34px;width:auto;margin-bottom:18px}
 .titre{font-family:'Pacifico',cursive;font-size:clamp(52px,8.4vw,104px);line-height:1;margin:0;text-shadow:0 4px 18px rgba(80,20,0,.35)}
 .sous{font-size:clamp(17px,2.4vw,22px);font-weight:600;margin:10px 0 18px}
@@ -304,6 +304,27 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 .dress .libre{margin:16px 0 0;font-weight:600;color:var(--terre)}
 @media(max-width:700px){.dress{grid-template-columns:1fr;text-align:center}.dress figure{max-width:260px;margin:0 auto}.dress .et{justify-content:center}.dress-cols svg{margin:0 auto 6px}}
 @media(max-width:420px){.dress-cols{grid-template-columns:1fr}}
+/* annonce clignotante du dress code (bandeau « attention ») */
+.alerte{position:relative;display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap;width:100%;margin:0;border:0;padding:30px 18px 24px;background:#1B1512;color:#FFF3D6;font:inherit;line-height:1.4;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none}
+.alerte:after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(-45deg,#F5C02C 0 14px,#1B1512 14px 28px)}
+.alerte-tete{display:inline-flex;align-items:center;gap:11px}
+.alerte b{font:800 14.5px/1 'Outfit',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1B1512;background:#F5C02C;padding:8px 13px 7px;border-radius:6px;animation:halo 1s ease-out infinite}
+.alerte-txt{font-size:16.5px;font-weight:500}
+.alerte-txt strong{color:#F5C02C;font-weight:700}
+.alerte .court{display:none}
+.alerte-btn{display:inline-block;margin-left:10px;font-weight:700;font-size:14px;color:#F5C02C;border:1.5px solid #F5C02C;border-radius:999px;padding:3px 13px;white-space:nowrap;transition:background .2s,color .2s}
+.alerte:hover .alerte-btn,.alerte:focus-visible .alerte-btn{background:#F5C02C;color:#1B1512}
+.alerte:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.tri{width:34px;height:31px;flex:none;animation:clign 1s steps(1,end) infinite}
+.tri.d{animation-delay:-.5s}
+@keyframes clign{0%{opacity:1;filter:drop-shadow(0 0 7px rgba(245,192,44,.95))}50%{opacity:.2;filter:none}}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(245,192,44,.75)}100%{box-shadow:0 0 0 12px rgba(245,192,44,0)}}
+@media(max-width:600px){.alerte{padding:28px 14px 22px}.alerte .long{display:none}.alerte .court{display:inline}.alerte-txt{font-size:15.5px}.alerte .tri{width:30px;height:27px}}
+.dress{position:relative;overflow:hidden;padding-top:36px;scroll-margin-top:124px}
+.dress:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(-45deg,#F5C02C 0 14px,#1B1512 14px 28px)}
+.dress h3 .tri{width:32px;height:29px;vertical-align:-5px;margin-right:10px}
+.dress.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,55%{box-shadow:0 0 0 5px #F5C02C,0 8px 24px rgba(60,30,10,.08)}}
 </style></head><body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <pattern id="p-galon" width="56" height="18" patternUnits="userSpaceOnUse"><rect width="56" height="18" fill="#1B1512"/><path d="M0 1.5h56M0 16.5h56" stroke="#E9A23B"/><path d="M0 9Q4 6 9 9M19 9Q27 5 34.5 9M49.5 9Q53 12 56 9" fill="none" stroke="#6B8F71" stroke-width=".9"/><g fill="#C8553D"><circle cx="14" cy="5.6" r="2.3"/><circle cx="17.2" cy="7.9" r="2.3"/><circle cx="16" cy="11.8" r="2.3"/><circle cx="12" cy="11.8" r="2.3"/><circle cx="10.8" cy="7.9" r="2.3"/><circle cx="42" cy="9" r="1.7"/></g><g fill="#E9A23B"><circle cx="14" cy="9" r="1.6"/><ellipse cx="38.3" cy="9" rx="3.6" ry="1.6" transform="rotate(-22 38.3 9)"/><ellipse cx="45.7" cy="9" rx="3.6" ry="1.6" transform="rotate(22 45.7 9)"/></g></pattern>
@@ -318,6 +339,7 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 <symbol id="d-roue" viewBox="0 0 64 64"><path d="M32 32L58.0 32.0M32 32L54.5 45.0M32 32L45.0 54.5M32 32L32.0 58.0M32 32L19.0 54.5M32 32L9.5 45.0M32 32L6.0 32.0M32 32L9.5 19.0M32 32L19.0 9.5M32 32L32.0 6.0M32 32L45.0 9.5M32 32L54.5 19.0" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4.6"/><circle cx="32" cy="32" r="22.6" fill="none" stroke="var(--acc)" stroke-width=".9"/><circle cx="32" cy="32" r="6.2" fill="currentColor"/><circle cx="32" cy="32" r="2.6" fill="var(--acc)"/></symbol>
 <symbol id="d-chapeau" viewBox="0 0 64 64"><ellipse cx="32" cy="46" rx="29" ry="8" fill="currentColor"/><path d="M15 46C15 30 18 17 26 17c3 0 4 3 6 3s3-3 6-3c8 0 11 13 11 29z" fill="currentColor"/><path d="M15.3 40.5Q32 47.5 48.7 40.5L49 45.6Q32 52.4 15 45.6z" fill="var(--acc)"/><path d="M4.6 48.4Q32 58.4 59.4 48.4" fill="none" stroke="var(--lum)" stroke-width=".9" opacity=".45"/></symbol>
 <symbol id="d-laurier" viewBox="0 0 64 28"><path d="M58.7 20.8A110 110 0 0 0 5.5 21.7" fill="none" stroke="#C29534" stroke-width="1" stroke-linecap="round"/><ellipse cx="51.1" cy="14.8" rx="6.2" ry="2.3" fill="#E3BC62" transform="rotate(-135.3 51.1 14.8)"/><ellipse cx="49.5" cy="23.4" rx="6.2" ry="2.3" fill="#C29534" transform="rotate(156.7 49.5 23.4)"/><ellipse cx="41.9" cy="13.8" rx="6.2" ry="2.3" fill="#E3BC62" transform="rotate(-140.0 41.9 13.8)"/><ellipse cx="41.0" cy="22.5" rx="6.2" ry="2.3" fill="#C29534" transform="rotate(152.0 41.0 22.5)"/><ellipse cx="32.6" cy="13.6" rx="6.2" ry="2.3" fill="#E3BC62" transform="rotate(-144.7 32.6 13.6)"/><ellipse cx="32.3" cy="22.3" rx="6.2" ry="2.3" fill="#C29534" transform="rotate(147.3 32.3 22.3)"/><ellipse cx="23.2" cy="14.1" rx="6.2" ry="2.3" fill="#E3BC62" transform="rotate(-149.3 23.2 14.1)"/><ellipse cx="23.8" cy="22.8" rx="6.2" ry="2.3" fill="#C29534" transform="rotate(142.7 23.8 22.8)"/><ellipse cx="14.0" cy="15.3" rx="6.2" ry="2.3" fill="#E3BC62" transform="rotate(-154.0 14.0 15.3)"/><ellipse cx="15.2" cy="24.0" rx="6.2" ry="2.3" fill="#C29534" transform="rotate(138.0 15.2 24.0)"/><ellipse cx="4.9" cy="17.3" rx="6.2" ry="2.3" fill="#E3BC62" transform="rotate(-158.7 4.9 17.3)"/><ellipse cx="6.8" cy="25.8" rx="6.2" ry="2.3" fill="#C29534" transform="rotate(133.3 6.8 25.8)"/><ellipse cx="1.3" cy="22.9" rx="6.2" ry="2.3" fill="#E3BC62" transform="rotate(165.0 1.3 22.9)"/></symbol>
+<symbol id="d-attention" viewBox="0 0 48 44"><path d="M24 4.5 44.5 40H3.5Z" fill="#F5C02C" stroke="#1B1512" stroke-width="3.4" stroke-linejoin="round"/><path d="M24 16v12.5" fill="none" stroke="#1B1512" stroke-width="4.2" stroke-linecap="round"/><circle cx="24" cy="34.6" r="2.5" fill="#1B1512"/></symbol>
 </defs></svg>
 
 <header><div class="barre"><img src="img/logo.png" alt="FORMAPELEC">
@@ -326,6 +348,10 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 <audio id="audio" preload="none"></audio>
 
 <section class="vue" id="v-accueil">
+ <button type="button" class="alerte" id="alerte">
+  <span class="alerte-tete"><svg class="tri" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#d-attention"/></svg><b>Dress code</b><svg class="tri d" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#d-attention"/></svg></span>
+  <span class="alerte-txt"><strong><span class="long">Soirée du jeudi 17 : mode voyageur</span><span class="court">Mode voyageur</span></strong> pour les volontaires — aucune obligation <span class="alerte-btn">Voir les tenues</span></span>
+ </button>
  <div class="heros">
   <div class="soleil"></div>
   <svg class="collines" viewBox="0 0 1200 140" preserveAspectRatio="none"><path d="M0 140 L0 80 Q150 10 320 70 T640 60 T960 50 T1200 70 L1200 140Z" fill="#7A4A52" opacity=".55"/><path d="M0 140 L0 105 Q200 50 420 100 T840 90 T1200 100 L1200 140Z" fill="#5A3E4E"/></svg>
@@ -378,10 +404,10 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
     <div class="recents-liste" id="recentsListe"></div>
     <p><a class="btn sec" href="#portrait">À mon tour</a></p>
    </div>
-  <div class="dress">
+  <div class="dress" id="dresscode">
    <figure><img src="img/go/couzfo.jpg" alt="Exemple de tenue voyageur : les gentils organisateurs en chemise, gilet brodé, chapeau et jupe longue" width="960" height="960"><figcaption>Comme vos G.O. !</figcaption></figure>
    <div>
-    <span class="et">Pour les volontaires</span><h3>Dress code : mode voyageur</h3>
+    <span class="et">Pour les volontaires</span><h3><svg class="tri" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#d-attention"/></svg>Dress code : mode voyageur</h3>
     <div class="dress-cols">
      <div><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-chapeau"/></svg><b>Messieurs</b><p>Chemise, gilet, pantalon et chapeau.</p></div>
      <div><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-guitare"/></svg><b>Mesdames</b><p>Le pendant : chemise, gilet et jupe longue.</p></div>
@@ -585,6 +611,12 @@ const ENVOI_URL="https://script.google.com/macros/s/AKfycbxJYdbe-s6pZ6D90csvvSL9
 const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pieric-r.jpg", "Pascal|H": "img/trombi/pascal-h.jpg", "Henri|P": "img/trombi/henri-p.jpg", "Christophe|L": "img/trombi/christophe-l.jpg", "Abdel|A": "img/trombi/abdel-a.jpg", "Arik|E": "img/trombi/arik-e.jpg", "Aurélie|S": "img/trombi/aurelie-s.jpg", "Benoit|V": "img/trombi/benoit-v.jpg", "Céline|H": "img/trombi/celine-h.jpg", "Chris|F": "img/trombi/chris-f.jpg", "Christophe|D": "img/trombi/christophe-d.jpg", "Jacques|B": "img/trombi/jacques-b.jpg", "Daniela|V": "img/trombi/daniela-v.jpg", "David|G": "img/trombi/david-g.jpg", "Emeline|V": "img/trombi/emeline-v.jpg", "Esteban|G": "img/trombi/esteban-g.jpg", "Eva|F": "img/trombi/eva-f.jpg", "Fayçal|M": "img/trombi/faycal-m.jpg", "François|V": "img/trombi/francois-v.jpg", "Cyril|F": "img/trombi/cyril-f.jpg", "Guillaume|D": "img/trombi/guillaume-d.jpg", "Hervé|L": "img/trombi/herve-l.jpg", "Yannick|G": "img/trombi/yannick-g.jpg", "Jean-Baptiste|B": "img/trombi/jean-baptiste-b.jpg", "Jean-Philippe|C": "img/trombi/jean-philippe-c.jpg", "Lucas|R": "img/trombi/lucas-r.jpg", "Ludovic|G": "img/trombi/ludovic-g.jpg", "Mathilde|B": "img/trombi/mathilde-b.jpg", "Maxime|M": "img/trombi/maxime-m.jpg", "Frédéric|B": "img/trombi/frederic-b.jpg", "Muriel|B": "img/trombi/muriel-b.jpg", "Patrick|G": "img/trombi/patrick-g.jpg", "Pauline|M": "img/trombi/pauline-m.jpg", "Quentin|R": "img/trombi/quentin-r.jpg", "Sylviane|H": "img/trombi/sylviane-h.jpg", "Taïeb|A": "img/trombi/taieb-a.jpg", "Vijitha|C": "img/trombi/vijitha-c.jpg"};
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
+ // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
+ const VERSION='20261201-082649';
+ function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
+  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
+   if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}).catch(()=>{})}
+ verifie();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#accueil')verifie()});
  const vues=['accueil','programme','lieux','trombinoscope','portrait','souvenirs','jeux','pratique'];
  function montrer(){let h=(location.hash||'#accueil').slice(1);if(!vues.includes(h))h='accueil';
   vues.forEach(v=>document.getElementById('v-'+v).classList.toggle('actif',v===h));
@@ -594,6 +626,8 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  history.replaceState(null,'',location.pathname+location.search+'#accueil');
  addEventListener('pageshow',e=>{if(e.persisted){if(location.hash!=='#accueil')location.hash='#accueil';scrollTo(0,0)}});
  addEventListener('hashchange',montrer);montrer();scrollTo(0,0);
+ // annonce du dress code : un clic mène à l'encadré des tenues, qui s'illumine un instant
+ document.getElementById('alerte').onclick=()=>{const d=document.getElementById('dresscode');d.scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')};
  const cible=new Date('2026-12-17T12:00:00+01:00').getTime(),rb=document.getElementById('rebours');
  function tic(){let d=Math.max(0,cible-Date.now())/1000;const j=Math.floor(d/86400),h=Math.floor(d%86400/3600),m=Math.floor(d%3600/60),s=Math.floor(d%60);
   rb.innerHTML=[[j,'jours'],[h,'heures'],[m,'min'],[s,'s']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');}
