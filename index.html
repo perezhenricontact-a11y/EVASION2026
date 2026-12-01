@@ -325,6 +325,66 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 .dress h3 .tri{width:32px;height:29px;vertical-align:-5px;margin-right:10px}
 .dress.flash{animation:flash 1.8s ease-out}
 @keyframes flash{0%,55%{box-shadow:0 0 0 5px #F5C02C,0 8px 24px rgba(60,30,10,.08)}}
+/* concours de fléchettes : inscriptions, liste des inscrits, gestion des invités */
+.nb-inscrits{font-weight:600;color:var(--olive)}
+p.nb-inscrits{margin:6px 0 0}
+.btn.petit{font-size:13.5px;padding:6px 13px}
+.btn.rouge{background:var(--terre);border-color:var(--terre);color:#fff}
+.pastille{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#F4B860,#C8553D);color:#fff;font-weight:800;font-size:14px;line-height:1;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--or)}
+.pastille img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.joueurs{display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;max-width:900px;margin:34px auto 0;padding:14px 18px;background:#fff;border:1px solid #EADBBB;border-radius:18px;text-decoration:none;color:var(--nuit);text-align:center}
+.joueurs .pile{display:flex;padding-left:12px}
+.joueurs .pile:empty{display:none}
+.joueurs .pile .pastille{margin-left:-12px}
+.insc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:38px}
+.insc-form,.insc-compte{border-radius:20px;padding:22px}
+.insc-form{background:#fff;border:1px solid #EADBBB}
+.insc-form h3{margin:0 0 12px;color:var(--nuit);font-size:21px}
+.insc-form label{display:block;font-weight:600;margin-bottom:6px}
+.insc-form select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid #D9C7A3;background:#fff;margin-bottom:12px}
+.insc-etat{margin:0 0 12px;font-weight:600;color:var(--olive)}
+.insc-etat:empty{display:none}
+.insc-compte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 50% 30%,#2C5268,#1E3A4C 65%,#14283A)}
+.insc-compte svg{width:58px;height:58px;color:#0E1B25;--lum:#F6EBD5}
+.insc-compte .chiffre{font-size:64px;color:#F3D488;margin-top:8px}
+.insc-compte h3{margin:4px 0 14px;font-size:17px;font-weight:500;color:#fff}
+.puces{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.puce{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(243,212,136,.5);border-radius:999px;padding:4px 5px 4px 12px;font-size:13.5px}
+.puce b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#F3D488;color:#1E3A4C;display:inline-grid;place-items:center;font-size:12.5px}
+.insc-titre{font:700 clamp(21px,2.4vw,27px)/1.2 'Playfair Display',Georgia,serif;color:var(--nuit);margin:0 0 16px}
+.equipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-items:start}
+.equipe{background:#fff;border:1px solid #EADBBB;border-top:5px solid var(--or);border-radius:18px;padding:16px 14px 14px}
+.equipe h4{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;font-size:17px;color:var(--nuit)}
+.equipe h4 span{min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--nuit);color:#F3D488;display:inline-grid;place-items:center;font-size:14px}
+.equipe ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:rang}
+.equipe li{display:flex;align-items:center;gap:10px;counter-increment:rang;padding:5px 6px;border-radius:10px}
+.equipe li:before{content:counter(rang);width:16px;flex:none;text-align:right;font-size:13px;color:var(--gris)}
+.equipe li.moi{background:#EAF2EC;font-weight:600}
+.equipe .aide{margin:0 2px}
+.gestion{margin-top:68px;padding-top:36px;border-top:1px solid #E5D5B5;scroll-margin-top:110px}
+.gestion h2{font-size:clamp(24px,3vw,32px)}
+#gPorte p{max-width:660px;margin:0 0 14px}
+.g-msg{margin:0 0 12px;font-weight:600;color:var(--terre)}
+.g-msg:empty{display:none}
+.compteurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:8px 0 20px}
+.compteurs div{background:#fff;border:1px solid #EADBBB;border-radius:14px;padding:12px 14px}
+.compteurs b{display:block;font-size:30px;line-height:1.1;color:var(--terre)}
+.compteurs span{font-size:13.5px;color:var(--gris)}
+.g-outils{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.g-outils input,.g-outils select{flex:1 1 190px;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #D9C7A3;background:#fff}
+.g-table{background:#fff;border:1px solid #EADBBB;border-radius:16px;overflow:hidden}
+.g-ligne{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1.3fr) 84px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid #F0E4CC}
+.g-ligne:first-child{border-top:0}
+.g-tete{background:#FBF5E8;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.g-vide{display:block;color:var(--gris)}
+.g-qui{display:flex;align-items:center;gap:12px;min-width:0}
+.g-qui b{display:block;color:var(--nuit)}
+.g-qui small{color:var(--gris)}
+.g-cel{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-width:0;font-size:14.5px}
+.g-cel .oui{color:var(--olive);font-weight:600}
+.g-cel .non{color:var(--gris)}
+.g-actions{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+@media(max-width:760px){.insc{grid-template-columns:1fr}.g-tete{display:none}.g-ligne{grid-template-columns:1fr 1fr;gap:10px 12px;align-items:start}.g-qui{grid-column:1/-1}.g-cel.zero{display:none}.g-cel:before{content:attr(data-t);flex:0 0 100%;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}}
 </style></head><body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <pattern id="p-galon" width="56" height="18" patternUnits="userSpaceOnUse"><rect width="56" height="18" fill="#1B1512"/><path d="M0 1.5h56M0 16.5h56" stroke="#E9A23B"/><path d="M0 9Q4 6 9 9M19 9Q27 5 34.5 9M49.5 9Q53 12 56 9" fill="none" stroke="#6B8F71" stroke-width=".9"/><g fill="#C8553D"><circle cx="14" cy="5.6" r="2.3"/><circle cx="17.2" cy="7.9" r="2.3"/><circle cx="16" cy="11.8" r="2.3"/><circle cx="12" cy="11.8" r="2.3"/><circle cx="10.8" cy="7.9" r="2.3"/><circle cx="42" cy="9" r="1.7"/></g><g fill="#E9A23B"><circle cx="14" cy="9" r="1.6"/><ellipse cx="38.3" cy="9" rx="3.6" ry="1.6" transform="rotate(-22 38.3 9)"/><ellipse cx="45.7" cy="9" rx="3.6" ry="1.6" transform="rotate(22 45.7 9)"/></g></pattern>
@@ -343,7 +403,7 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 </defs></svg>
 
 <header><div class="barre"><img src="img/logo.png" alt="FORMAPELEC">
-<nav id="menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#lieux">Lieux</a><a href="#trombinoscope">Trombinoscope</a><a href="#portrait">Mon portrait</a><a href="#souvenirs">Souvenirs</a><a href="#jeux">Jeux</a><a href="#pratique">Infos pratiques</a></nav></div><svg class="fanions" aria-hidden="true" focusable="false"><rect width="100%" height="22" fill="url(#p-fil)"/><rect class="ga" width="100%" height="22" fill="url(#p-ampA)"/><rect class="gb" width="100%" height="22" fill="url(#p-ampB)"/></svg></header>
+<nav id="menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#inscrits">Inscrits</a><a href="#lieux">Lieux</a><a href="#trombinoscope">Trombinoscope</a><a href="#portrait">Mon portrait</a><a href="#souvenirs">Souvenirs</a><a href="#jeux">Jeux</a><a href="#pratique">Infos pratiques</a></nav></div><svg class="fanions" aria-hidden="true" focusable="false"><rect width="100%" height="22" fill="url(#p-fil)"/><rect class="ga" width="100%" height="22" fill="url(#p-ampA)"/><rect class="gb" width="100%" height="22" fill="url(#p-ampB)"/></svg></header>
 <div class="radio" id="radio"><button id="musique" type="button" aria-pressed="false" aria-label="Lancer la musique"><span class="disque" aria-hidden="true"></span><span class="lib">Musique</span></button><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="titre-piste" id="titre"></span><button id="suiv" type="button" aria-label="Morceau suivant"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2.5v11l8-5.5zM11.5 2.5H14v11h-2.5z" fill="currentColor"/></svg></button></div>
 <audio id="audio" preload="none"></audio>
 
@@ -433,6 +493,7 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
      <figcaption><b>Tonito Gypsy</b><small>et son fils · guitares · 18 h et 22 h</small></figcaption>
     </figure>
    </div>
+   <a class="joueurs" href="#inscrits"><span class="pile" id="aPile"></span><b id="aTexte">Concours de fléchettes : les inscriptions sont ouvertes</b><span class="btn petit" id="aBouton">Je m'inscris</span></a>
    <p class="suite"><a class="btn" href="#programme">Tout le programme</a> <a class="btn sec" href="#jeux">Je m'échauffe aux fléchettes</a></p>
    <div class="mascotte">
     <figure class="cadre-bois"><img src="img/go/mascotte.jpg" alt="La mascotte de Pont-du-Château, petit chien au bandana rouge, devant les roulottes de L'Évasion" width="720" height="720"></figure>
@@ -444,8 +505,8 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
   <p class="chapo">Les équipes de Cachan, Dardilly et Pont-du-Château prennent la route de Serris : réunion annuelle, soirée de gala sur le thème du voyage, musique, magie et concours de fléchettes.</p></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-roue" x="8" y="35" width="88" height="88"/><use href="#d-guitare" x="80" y="54" width="76" height="76"/><use href="#d-flechette" x="166" y="88" width="36" height="36"/><rect x="264.3" y="86" width="3.4" height="37" rx="1.2" fill="currentColor"/><use href="#d-cible" x="230" y="20" width="72" height="72"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
   <div class="cartes">
    <div class="carte"><svg class="coin l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-roulotte"/></svg><div class="chiffre" id="nbPres">36</div><h3>voyageurs</h3><p>ont déjà répondu présent.</p></div>
-   <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-roue"/></svg><div class="chiffre">12 h</div><h3>Déjeuner, puis réunion annuelle à 14 h</h3><p>Jeudi 17 décembre, au restaurant Un Des Sens.</p></div>
-   <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="chiffre">19 h</div><h3>Fléchettes</h3><p>Animation avec Kevin et Brandon, finale à 21 h 30.</p><p style="margin-top:8px"><a href="#jeux">Je m'échauffe</a></p></div>
+   <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-roue"/></svg><div class="chiffre">12 h</div><h3>Déjeuner, puis réunion annuelle à 14 h</h3><p>Jeudi 17 décembre, au restaurant Un Des Sens.</p></div>
+   <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="chiffre">19 h</div><h3>Fléchettes</h3><p>Animation avec Kevin et Brandon, finale à 21 h 30.</p><p style="margin-top:8px"><a href="#inscrits">Je m'inscris</a> · <a href="#jeux">Je m'échauffe</a></p><p class="nb-inscrits"></p></div>
    <div class="carte"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-guitare"/></svg><div class="chiffre">♪</div><h3>Soirée de gala</h3><p>Tonito Gypsy et son fils, Magic Hiro, DJ jusqu'à minuit.</p></div>
   </div>
  </div>
@@ -461,7 +522,7 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
    <li><div class="h">16 h – 18 h</div><div><b>Installation à l'hôtel Eklo</b> <span>— on pose les valises</span></div><svg class="pic l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-caravane"/></svg></li>
    <li><div class="h">18 h 00</div><div><b>Accueil musical</b> <span>— Tonito Gypsy et son fils, close-up</span><br><span>Dress code pour les volontaires : mode voyageur (chemise, gilet, pantalon ou jupe longue, chapeau ou foulard) — aucune obligation</span></div><img class="mini" src="img/go/tonito-mini.jpg" alt="" width="40" height="40"></li>
    <li><div class="h">18 h 45</div><div><b>Cocktail dînatoire</b> <span>et DJ — Un Des Sens</span></div></li>
-   <li class="fort"><div class="h">19 h 00</div><div><b>Animation fléchettes avec Kevin et Brandon</b> <span>— par équipes de site</span></div><img class="mini" src="img/go/animateurs-mini.jpg" alt="" width="40" height="40"></li>
+   <li class="fort"><div class="h">19 h 00</div><div><b>Animation fléchettes avec Kevin et Brandon</b> <span>— par équipes de site</span><br><span><a href="#inscrits">Je m'inscris au concours</a> · <span class="nb-inscrits"></span></span></div><img class="mini" src="img/go/animateurs-mini.jpg" alt="" width="40" height="40"></li>
    <li><div class="h">20 h 00</div><div><b>Prises de parole</b> <span>et mises à l'honneur, départ en retraite de Patrick G.</span></div></li>
    <li><div class="h">20 h 45</div><div><b>Spectacle de magie</b> <span>— Magic Hiro</span></div><img class="mini" src="img/go/magicien-mini.jpg" alt="" width="40" height="40"></li>
    <li class="fort"><div class="h">21 h 30</div><div><b>Finale des fléchettes</b> <span>et remise des prix</span></div><svg class="pic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-flechette"/></svg></li>
@@ -473,6 +534,61 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
    <li><div class="h">12 h – 14 h</div><div><b>Déjeuner</b> <span>— restaurant Un Des Sens</span></div></li>
    <li><div class="h">14 h 00</div><div><b>Départs</b> <span>— bonne route à tous</span></div><svg class="pic l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-roulotte"/></svg></li>
   </ul></div>
+ </div>
+</section>
+
+<section class="vue" id="v-inscrits">
+ <div class="cadre">
+  <div class="entete"><div><span class="et">Jeudi 17 décembre · 19 h</span><h2>Concours de fléchettes</h2>
+  <p class="chapo">Kevin et Brandon animent le concours, par équipes de site, avec une finale à 21 h 30. Inscrivez-vous en deux clics : la liste des joueurs se met à jour toute seule.</p></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-roulotte" x="4" y="32" width="138" height="92"/><use href="#d-flechette" x="150" y="78" width="46" height="46"/><rect x="266.3" y="86" width="3.4" height="37" rx="1.2" fill="currentColor"/><use href="#d-cible" x="232" y="20" width="72" height="72"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+  <div class="insc">
+   <div class="insc-form">
+    <h3>Je m'inscris</h3>
+    <label for="iQui">Qui êtes-vous ?</label>
+    <select id="iQui"><option value="">Choisir mon nom dans la liste…</option></select>
+    <p class="insc-etat" id="iEtat" aria-live="polite"></p>
+    <button class="btn" type="button" id="iBouton" disabled>Je m'inscris au concours</button>
+    <div class="retour" id="iRetour" aria-live="polite"></div>
+    <p class="aide">Un changement d'avis ? Le même bouton permet de se désinscrire.</p>
+   </div>
+   <div class="insc-compte">
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg>
+    <div class="chiffre" id="iNb">0</div><h3 id="iNbLib">joueur inscrit</h3>
+    <div class="puces" id="iSites"></div>
+   </div>
+  </div>
+  <h3 class="insc-titre">Les inscrits, par site</h3>
+  <div class="equipes" id="iEquipes"></div>
+  <div class="gestion" id="gestion">
+   <span class="et">Organisateurs</span><h2>Gestion des invités</h2>
+   <p class="g-msg" id="gMsg" aria-live="polite"></p>
+   <div id="gPorte">
+    <p>Espace réservé aux organisateurs : le suivi, invité par invité, des inscriptions au concours, des portraits reçus et des souvenirs partagés. L'accès se fait par un lien personnel, envoyé par mail.</p>
+    <button class="btn sec" type="button" id="gDemande">Recevoir le lien d'accès par mail</button>
+   </div>
+   <div id="gTableau" hidden>
+    <div class="compteurs">
+     <div><b id="gNbInv">0</b><span data-un="invité" data-pl="invités">invités</span></div>
+     <div><b id="gNbFl">0</b><span data-un="inscrit aux fléchettes" data-pl="inscrits aux fléchettes">inscrit aux fléchettes</span></div>
+     <div><b id="gNbPh">0</b><span data-un="portrait envoyé par un invité" data-pl="portraits envoyés par les invités">portrait envoyé par un invité</span></div>
+     <div><b id="gNbSans">0</b><span>sans photo</span></div>
+     <div><b id="gNbSo">0</b><span data-un="souvenir partagé" data-pl="souvenirs partagés">souvenir partagé</span></div>
+    </div>
+    <div class="g-outils">
+     <input type="search" id="gMot" placeholder="Rechercher un prénom…" aria-label="Rechercher un invité">
+     <select id="gSite" aria-label="Filtrer par site"><option value="">Tous les sites</option></select>
+     <select id="gFiltre" aria-label="Filtrer par situation"><option value="tous">Tous les invités</option><option value="inscrits">Inscrits aux fléchettes</option><option value="non">Non inscrits aux fléchettes</option><option value="portrait">Portrait envoyé par l'invité</option><option value="sans">Sans photo</option></select>
+    </div>
+    <div class="g-table" id="gTable"></div>
+    <p class="aide" id="gCompte"></p>
+    <div class="g-actions">
+     <button class="btn sec petit" type="button" id="gCopier">Copier la liste des inscrits</button>
+     <button class="btn sec petit" type="button" id="gCsv">Télécharger le tableau (CSV)</button>
+     <a class="btn sec petit" id="gFeuille" target="_blank" rel="noopener" hidden>Ouvrir la feuille Google</a>
+     <button class="lien" type="button" id="gFermer">Fermer la gestion sur cet appareil</button>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -552,7 +668,7 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
     <div class="score"><span>Volée<b id="fVolee">0</b></span><span>Fléchettes<b id="fReste">●●●</b></span><span>Record<b id="fRecord">–</b></span></div>
     <p class="annonce" id="fAnnonce" aria-live="polite">Le viseur bouge tout seul : lancez au bon moment.</p>
     <button class="btn" type="button" id="fLancer">Lancer</button><button class="btn sec" type="button" id="fRejouer" hidden>Nouvelle volée</button>
-    <p class="aide" style="margin:16px auto 0">Le vrai concours, c'est jeudi 17 à 19 h avec Kevin et Brandon.</p>
+    <p class="aide" style="margin:16px auto 0">Le vrai concours, c'est jeudi 17 à 19 h avec Kevin et Brandon. <a href="#inscrits">Je m'inscris</a></p>
    </article>
    <article class="jeu" id="jeu-q">
     <h3><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-chapeau"/></svg>Qui est-ce ?</h3>
@@ -595,7 +711,7 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
   <div class="cartes">
    <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-chapeau"/></svg><h3>Dress code : mode voyageur</h3><p>Pour les volontaires.</p><p style="margin-top:6px"><b>Messieurs :</b> chemise, gilet, pantalon et chapeau.</p><p style="margin-top:6px"><b>Mesdames :</b> chemise, gilet, jupe longue, et chapeau ou foulard.</p><p style="margin-top:6px">Aucune obligation.</p></div>
    <div class="carte av"><svg class="coin l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-caravane"/></svg><h3>Hôtel</h3><p>Chambre à l'hôtel Eklo pour celles et ceux qui ont demandé une nuitée, petit-déjeuner inclus.</p></div>
-   <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-flechette"/></svg><h3>Fléchettes</h3><p>Équipes par site. Échauffement à partir de 19 h avec Kevin et Brandon, finale à 21 h 30.</p></div>
+   <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-flechette"/></svg><h3>Fléchettes</h3><p>Équipes par site. Échauffement à partir de 19 h avec Kevin et Brandon, finale à 21 h 30.</p><p style="margin-top:6px"><a href="#inscrits">Je m'inscris au concours</a></p></div>
    <div class="carte av"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-roue"/></svg><h3>Une question ?</h3><p>Contactez la direction ou votre responsable de site.</p></div>
   </div>
  </div>
@@ -612,18 +728,22 @@ const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pie
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261201-083209';
+ const VERSION='20261201-085657';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
-   if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}).catch(()=>{})}
+   if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
  verifie();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#accueil')verifie()});
- const vues=['accueil','programme','lieux','trombinoscope','portrait','souvenirs','jeux','pratique'];
+ const vues=['accueil','programme','inscrits','lieux','trombinoscope','portrait','souvenirs','jeux','pratique'];
  function montrer(){let h=(location.hash||'#accueil').slice(1);if(!vues.includes(h))h='accueil';
   vues.forEach(v=>document.getElementById('v-'+v).classList.toggle('actif',v===h));
   document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+h));window.scrollTo(0,0);}
  // à l'ouverture, on arrive toujours sur l'accueil
  try{history.scrollRestoration='manual'}catch(_){}
- history.replaceState(null,'',location.pathname+location.search+'#accueil');
+ let depart='accueil';
+ {const g=location.hash.match(/^#gestion-([A-Za-z0-9]{16,80})$/);
+  if(g){try{localStorage.setItem('sem26cle',g[1])}catch(_){}depart='inscrits'}
+  else{try{if(sessionStorage.getItem('sem26depart')==='inscrits')depart='inscrits';sessionStorage.removeItem('sem26depart')}catch(_){}}}
+ history.replaceState(null,'',location.pathname+location.search+'#'+depart);
  addEventListener('pageshow',e=>{if(e.persisted){if(location.hash!=='#accueil')location.hash='#accueil';scrollTo(0,0)}});
  addEventListener('hashchange',montrer);montrer();scrollTo(0,0);
  // annonce du dress code : un clic mène à l'encadré des tenues, qui s'illumine un instant
@@ -633,9 +753,9 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   rb.innerHTML=[[j,'jours'],[h,'heures'],[m,'min'],[s,'s']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');}
  tic();setInterval(tic,1000);
  document.getElementById('nbPres').textContent=PRESENTS.filter(x=>x.s!=='Invité').length;
- let MOI=null;
+ let MOI=null,FLECHES=[];
  function bienvenue(x){const k=x.p+'|'+x.i,b=document.getElementById('bienvenue'),ph=PHOTOS[k];
-  b.innerHTML=(ph?'<div class="moi"><img src="'+ph+'" alt=""></div>':'<div class="ini">'+x.p[0]+x.i+'</div>')+'<div><h3>Bonjour '+x.p+' !</h3><p>Votre place est réservée pour l\'évasion des 17 et 18 décembre.'+(ph?' Votre portrait est au trombinoscope.':' Envie de jouer le jeu ? Créez votre portrait de voyageur.')+'</p><div class="actions"><a class="btn" href="#portrait">'+(ph?'Changer mon portrait':'Créer mon portrait')+'</a><button type="button" class="lien" id="pasmoi">Ce n\'est pas vous ?</button></div></div>';
+  b.innerHTML=(ph?'<div class="moi"><img src="'+ph+'" alt=""></div>':'<div class="ini">'+x.p[0]+x.i+'</div>')+'<div><h3>Bonjour '+x.p+' !</h3><p>Votre place est réservée pour l\'évasion des 17 et 18 décembre.'+(ph?' Votre portrait est au trombinoscope.':' Envie de jouer le jeu ? Créez votre portrait de voyageur.')+'</p><div class="actions"><a class="btn" href="#portrait">'+(ph?'Changer mon portrait':'Créer mon portrait')+'</a><a class="btn sec" href="#inscrits">'+(FLECHES.some(f=>f.qui===k)?'Fléchettes : inscription enregistrée ✓':'M\'inscrire aux fléchettes')+'</a><button type="button" class="lien" id="pasmoi">Ce n\'est pas vous ?</button></div></div>';
   document.getElementById('pasmoi').onclick=()=>{qui.value='';qui.onchange()}}
  function anonyme(){const b=document.getElementById('bienvenue');
   b.innerHTML='<div class="ini"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-chapeau"/></svg></div><div><h3>Bonjour !</h3><p>Bienvenue à bord de L\'Évasion. Dites-nous qui vous êtes pour retrouver votre place parmi les voyageurs.</p></div>';
@@ -724,7 +844,14 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  let q0=null;try{q0=localStorage.getItem('sem26qui')}catch(_){}
  if(q0&&PRESENTS.some(y=>y.p+'|'+y.i===q0)){qui.value=q0;bienvenue(PRESENTS.find(y=>y.p+'|'+y.i===q0));maj()}else anonyme();
  // photos envoyées (application Google)
- if(ENVOI_URL)fetch(ENVOI_URL+'?action=liste').then(r=>r.json()).then(d=>{if(d&&d.photos){Object.assign(PHOTOS,d.photos);dessine();recents(d.recents||[]);const x=MOI&&PRESENTS.find(y=>y.p+'|'+y.i===MOI);if(x)bienvenue(x)}}).catch(()=>{});
+ // données en direct : portraits envoyés, derniers portraits, inscrits au concours de fléchettes
+ const PHOTOS0=Object.assign({},PHOTOS);let signature='';
+ function applique(d){if(!d||!d.photos)return;FLECHES=d.fleches||[];
+  const sg=JSON.stringify([d.photos,d.recents]);
+  if(sg!==signature){signature=sg;for(const k in PHOTOS)delete PHOTOS[k];Object.assign(PHOTOS,PHOTOS0,d.photos);dessine();recents(d.recents||[])}
+  inscrits();const x=MOI&&PRESENTS.find(y=>y.p+'|'+y.i===MOI);if(x)bienvenue(x)}
+ function rafraichir(){if(!ENVOI_URL)return Promise.resolve();return fetch(ENVOI_URL+'?action=liste').then(r=>r.json()).then(applique).catch(()=>{})}
+ rafraichir();
  // mémoire locale, bruitages, confettis
  const lire=k=>{try{return localStorage.getItem(k)}catch(_){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
  const calme=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -875,5 +1002,96 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
    f.append(im,b,m);f.onclick=()=>ouvre(x,r.url);z.appendChild(f)});
   if(z.children.length<4){const f=document.createElement('figure'),im=document.createElement('img'),b=document.createElement('b'),m=document.createElement('small');im.src='img/go/mascotte.jpg';im.alt='TST-K WAY, la mascotte de Pont-du-Château';b.textContent='TST-K WAY';m.textContent='la mascotte, en attendant le vôtre';f.append(im,b,m);f.onclick=()=>{location.hash='#portrait'};z.appendChild(f)}}
  recents([]);
+ // concours de fléchettes : inscription des invités et liste des inscrits (onglet « Inscrits », rappels sur l'accueil)
+ const cree=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;return e};
+ const cleDe=x=>x.p+'|'+x.i,parCle=k=>PRESENTS.find(y=>cleDe(y)===k),estInscrit=k=>FLECHES.some(f=>f.qui===k),nomDe=x=>x.p+' '+x.i+'.';
+ const quand=d=>{const x=new Date(d);return 'le '+(x.getDate()===1?'1er':x.getDate())+' '+x.toLocaleDateString('fr-FR',{month:'short'})+' à '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const envoi=o=>fetch(ENVOI_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(r=>r.json());
+ const SITES=['Cachan','Dardilly','Pont-du-Château','Direction','Invité'];
+ const iQui=document.getElementById('iQui'),iBt=document.getElementById('iBouton'),iEt=document.getElementById('iEtat'),iRet=document.getElementById('iRetour');
+ PRESENTS.slice().sort((a,b)=>a.p.localeCompare(b.p,'fr')).forEach(x=>iQui.add(new Option(nomDe(x)+' — '+(x.t||x.s),cleDe(x))));
+ function pastille(x){const s=cree('span','pastille'),ph=PHOTOS[cleDe(x)];if(ph){const im=cree('img');im.src=ph;im.alt='';im.loading='lazy';s.appendChild(im)}else s.textContent=x.p[0]+x.i;return s}
+ function inscrits(){const l=FLECHES.map(f=>parCle(f.qui)).filter(Boolean),n=l.length;
+  document.querySelectorAll('.nb-inscrits').forEach(e=>e.textContent=n?n+(n>1?' inscrits':' inscrit'):'inscriptions ouvertes');
+  document.getElementById('iNb').textContent=n;document.getElementById('iNbLib').textContent=n>1?'joueurs inscrits':'joueur inscrit';
+  const pile=document.getElementById('aPile');pile.textContent='';l.slice(0,10).forEach(x=>{const p=pastille(x);p.title=nomDe(x);pile.appendChild(p)});
+  document.getElementById('aTexte').textContent=n?n+(n>1?' joueurs inscrits':' joueur inscrit')+' au concours de fléchettes':'Concours de fléchettes : les inscriptions sont ouvertes';
+  document.getElementById('aBouton').textContent=MOI&&estInscrit(MOI)?'Voir les inscrits':'Je m\'inscris';
+  const zs=document.getElementById('iSites'),ze=document.getElementById('iEquipes');zs.textContent='';ze.textContent='';
+  SITES.forEach(s=>{const g=l.filter(x=>x.s===s);if(!g.length&&(s==='Direction'||s==='Invité'))return;
+   const c=cree('span','puce',s);c.appendChild(cree('b',null,g.length));zs.appendChild(c);
+   const eq=cree('div','equipe'),h=cree('h4',null,s);h.appendChild(cree('span',null,g.length));eq.appendChild(h);
+   if(!g.length)eq.appendChild(cree('p','aide','Personne encore : à vous d\'ouvrir le bal.'));
+   else{const ol=cree('ol');g.forEach(x=>{const li=cree('li');li.appendChild(pastille(x));li.appendChild(cree('span',null,nomDe(x)));if(cleDe(x)===MOI)li.classList.add('moi');ol.appendChild(li)});eq.appendChild(ol)}
+   ze.appendChild(eq)});
+  insEtat()}
+ function insEtat(){const k=iQui.value,x=k&&parCle(k),oui=!!x&&estInscrit(k);iBt.disabled=!x;
+  iEt.textContent=oui?x.p+', vous êtes sur la liste des joueurs.':'';
+  iBt.textContent=oui?'Me désinscrire':'Je m\'inscris au concours';iBt.classList.toggle('sec',oui)}
+ iBt.onclick=()=>{const k=iQui.value,x=parCle(k);if(!x)return;const veut=!estInscrit(k);iRet.classList.add('vu');
+  if(!ENVOI_URL){iRet.textContent='L\'inscription se fait sur le site public.';return}
+  iBt.disabled=true;iRet.textContent='Enregistrement…';
+  envoi({action:'inscription',qui:k,inscrit:veut}).then(r=>{if(!r||!r.ok)throw 0;FLECHES=r.fleches||[];inscrits();if(MOI===k)bienvenue(x);
+    iRet.textContent=veut?'C\'est noté, '+x.p+' : rendez-vous jeudi 17 à 19 h, fléchettes en main.':'Votre désinscription est enregistrée.';
+    if(veut){son('ding');const b=iBt.getBoundingClientRect();confettis(b.left+b.width/2,b.top)}})
+   .catch(()=>{iRet.textContent='L\'inscription n\'a pas abouti. Vérifiez votre connexion, puis réessayez.';insEtat()})};
+ iQui.onchange=()=>{iRet.classList.remove('vu');if(iQui.value!==qui.value){qui.value=iQui.value;qui.onchange()}else insEtat()};
+ {const base=qui.onchange;qui.onchange=function(){base.apply(this,arguments);if(iQui.value!==qui.value)iQui.value=qui.value;inscrits()}}
+ // gestion des invités (organisateurs) : la clé arrive par un lien reçu par mail et reste sur l'appareil, jamais dans le site
+ let CLE=lire('sem26cle'),GES=null,gFiltre='tous',gSite='',gMot='';
+ const gPorte=document.getElementById('gPorte'),gTab=document.getElementById('gTableau'),gMsg=document.getElementById('gMsg');
+ SITES.forEach(s=>document.getElementById('gSite').add(new Option(s,s)));
+ function gesCharge(o){if(!CLE||!ENVOI_URL){gesDessine();return Promise.resolve()}gMsg.textContent='Chargement…';
+  return envoi(Object.assign({action:'gestion',cle:CLE,op:'etat'},o)).then(r=>{
+    if(r&&r.ok){GES=r;gMsg.textContent='';if(o)rafraichir()}
+    else if(r&&r.erreur==='cle'){CLE=null;GES=null;try{localStorage.removeItem('sem26cle')}catch(_){}gMsg.textContent='Ce lien d\'organisateur n\'est plus valable : demandez-en un nouveau ci-dessous.'}
+    else gMsg.textContent='Cette action a été refusée.';
+    gesDessine()}).catch(()=>{gMsg.textContent='Connexion impossible pour le moment. Réessayez dans un instant.';gesDessine()})}
+ function deuxTemps(b,libelle,action){b.onclick=()=>{if(b.dataset.pret){action();return}b.dataset.pret='1';const t=b.textContent;b.textContent=libelle;b.classList.add('rouge');
+  setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.pret;b.textContent=t;b.classList.remove('rouge')}},4000)}}
+ function gesDessine(){const ouvert=!!(CLE&&GES);gPorte.hidden=ouvert;gTab.hidden=!ouvert;if(!ouvert)return;
+  const inv=GES.invites.map(i=>Object.assign({x:parCle(i.qui)},i)).filter(i=>i.x),sans=i=>!i.photo&&!PHOTOS0[i.qui],pose=(id,v)=>{const e=document.getElementById(id),s=e.nextElementSibling;e.textContent=v;if(s&&s.dataset.un)s.textContent=v>1?s.dataset.pl:s.dataset.un};
+  pose('gNbInv',inv.length);pose('gNbFl',inv.filter(i=>i.fleches).length);pose('gNbPh',inv.filter(i=>i.photo).length);pose('gNbSans',inv.filter(sans).length);pose('gNbSo',inv.reduce((a,i)=>a+(i.souvenirs||0),0));
+  let l=inv.filter(i=>(!gSite||i.x.s===gSite)&&(!gMot||norm(nomDe(i.x)).includes(norm(gMot))));
+  if(gFiltre==='inscrits')l=l.filter(i=>i.fleches).sort((a,b)=>a.fleches<b.fleches?-1:1);
+  else{if(gFiltre==='non')l=l.filter(i=>!i.fleches);else if(gFiltre==='portrait')l=l.filter(i=>i.photo);else if(gFiltre==='sans')l=l.filter(sans);l.sort((a,b)=>a.x.p.localeCompare(b.x.p,'fr'))}
+  const T=document.getElementById('gTable');T.textContent='';
+  const tete=cree('div','g-ligne g-tete');['Invité','Concours de fléchettes','Portrait','Souvenirs'].forEach(t=>tete.appendChild(cree('div',null,t)));T.appendChild(tete);
+  l.forEach(i=>{const r=cree('div','g-ligne'),q=cree('div','g-qui'),d=cree('div');q.appendChild(pastille(i.x));d.appendChild(cree('b',null,nomDe(i.x)));d.appendChild(cree('small',null,i.x.t||i.x.s));q.appendChild(d);r.appendChild(q);
+   const f=cree('div','g-cel');f.dataset.t='Fléchettes';f.appendChild(cree('span',i.fleches?'oui':'non',i.fleches?'Inscrit '+quand(i.fleches):'Non inscrit'));
+   const bf=cree('button','btn sec petit',i.fleches?'Désinscrire':'Inscrire');bf.type='button';bf.setAttribute('aria-label',(i.fleches?'Désinscrire ':'Inscrire ')+nomDe(i.x));
+   bf.onclick=()=>{bf.disabled=true;gesCharge({op:i.fleches?'desinscrire':'inscrire',qui:i.qui})};f.appendChild(bf);r.appendChild(f);
+   const ph=cree('div','g-cel');ph.dataset.t='Portrait';
+   if(i.photo){ph.appendChild(cree('span','oui','Envoyé '+quand(i.photo.date)));const br=cree('button','btn sec petit','Retirer');br.type='button';br.setAttribute('aria-label','Retirer le portrait envoyé par '+nomDe(i.x));
+    deuxTemps(br,'Confirmer le retrait',()=>{br.disabled=true;gesCharge({op:'retirerPhoto',qui:i.qui})});ph.appendChild(br)}
+   else ph.appendChild(cree('span','non',PHOTOS0[i.qui]?'Photo d\'origine':'Photo à venir'));
+   r.appendChild(ph);const so=cree('div',i.souvenirs?'g-cel':'g-cel zero',i.souvenirs?String(i.souvenirs):'—');so.dataset.t='Souvenirs';r.appendChild(so);T.appendChild(r)});
+  if(!l.length)T.appendChild(cree('div','g-ligne g-vide','Aucun invité ne correspond à ce filtre.'));
+  pose('gCompte',l.length+(l.length>1?' invités affichés':' invité affiché')+' sur '+inv.length+'.');
+  const lf=document.getElementById('gFeuille');if(GES.feuille){lf.href=GES.feuille;lf.hidden=false}else lf.hidden=true}
+ document.getElementById('gMot').oninput=e=>{gMot=e.target.value;gesDessine()};
+ document.getElementById('gSite').onchange=e=>{gSite=e.target.value;gesDessine()};
+ document.getElementById('gFiltre').onchange=e=>{gFiltre=e.target.value;gesDessine()};
+ document.getElementById('gFermer').onclick=()=>{CLE=null;GES=null;try{localStorage.removeItem('sem26cle')}catch(_){}gMsg.textContent='La gestion est fermée sur cet appareil. Le lien reçu par mail permet de la rouvrir.';gesDessine()};
+ document.getElementById('gDemande').onclick=e=>{const b=e.currentTarget;if(!ENVOI_URL){gMsg.textContent='Cette demande se fait sur le site public.';return}b.disabled=true;gMsg.textContent='Envoi en cours…';
+  envoi({action:'lienGestion'}).then(r=>{if(!r||!r.ok)throw 0;gMsg.textContent='C\'est parti : le lien d\'accès arrive dans la boîte mail des organisateurs (un envoi au plus par quart d\'heure). Ouvrez-le sur cet appareil.'})
+   .catch(()=>{gMsg.textContent='Envoi impossible pour le moment. Réessayez dans un instant.';b.disabled=false})};
+ function listeTexte(){const l=FLECHES.map(f=>parCle(f.qui)).filter(Boolean),m=new Date();
+  return 'Concours de fléchettes — L\'Évasion, jeudi 17 décembre 2026, 19 h\n'+l.length+(l.length>1?' inscrits':' inscrit')+' au '+m.toLocaleDateString('fr-FR')+' à '+m.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'\n'
+   +SITES.map(s=>[s,l.filter(x=>x.s===s)]).filter(c=>c[1].length).map(c=>c[0]+' ('+c[1].length+') : '+c[1].map(nomDe).join(', ')).join('\n')}
+ function copieTexte(t){const secours=()=>{const z=cree('textarea');z.value=t;z.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(z);z.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}z.remove();return ok};
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(()=>true,()=>secours());return Promise.resolve(secours())}
+ document.getElementById('gCopier').onclick=()=>copieTexte(listeTexte()).then(ok=>bulle(ok?'Liste des inscrits copiée.':'Copie impossible sur cet appareil.'));
+ document.getElementById('gCsv').onclick=()=>{if(!GES)return;const jour=d=>{const x=new Date(d);return x.toLocaleDateString('fr-FR')+' '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+  const L=[['Prénom','Initiale','Site','Fonction','Fléchettes','Inscrit le','Portrait','Portrait reçu le','Souvenirs']];
+  GES.invites.forEach(i=>{const x=parCle(i.qui);if(!x)return;L.push([x.p,x.i,x.s,x.t||'',i.fleches?'Inscrit':'Non inscrit',i.fleches?jour(i.fleches):'',i.photo?'Envoyé par l\'invité':(PHOTOS0[i.qui]?'Photo d\'origine':'À venir'),i.photo?jour(i.photo.date):'',i.souvenirs||0])});
+  const a=cree('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='EVASION2026_invites_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+ function insVue(){if(location.hash!=='#inscrits')return;if(iQui.value!==qui.value)iQui.value=qui.value;insEtat();rafraichir();if(CLE)gesCharge();else gesDessine()}
+ addEventListener('hashchange',insVue);
+ setInterval(()=>{if(location.hash==='#inscrits'&&!document.hidden)rafraichir()},60000);
+ iQui.value=qui.value;inscrits();gesDessine();
+ if(depart==='inscrits'){insVue();if(CLE)setTimeout(()=>document.getElementById('gestion').scrollIntoView({block:'start'}),450)}
 })();
 </script></body></html>
