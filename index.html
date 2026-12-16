@@ -614,7 +614,7 @@ html.prive .note-prive{display:block;background:#FFF4D6;border:1px solid #E9C46A
     <figure class="carte-jeu guitare">
      <span class="idx" aria-hidden="true">♪</span>
      <img src="img/go/tonito.jpg" alt="Tonito Gypsy à la guitare" width="600" height="840">
-     <figcaption><b>Tonito Gypsy</b><small>et son fils · guitares · 18 h et 22 h</small></figcaption>
+     <figcaption><b>Tonito Gypsy</b><small>et son fils · guitares · 18 h 45 et 22 h</small></figcaption>
     </figure>
    </div>
    <div class="champion"><svg class="cible" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="champ-texte"><span class="et">Avec l'un des plus grands champions de fléchettes</span><div class="duo-noms"><div><h3>Kevin Maronne</h3><p class="palmares">Champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur »</blockquote></div><div><h3>Brandon Falck</h3><p class="palmares">Coach et champion de pétanque</p><blockquote>« Mon ami et coach »</blockquote></div></div><cite>Henri P.</cite></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
@@ -645,8 +645,8 @@ html.prive .note-prive{display:block;background:#FFF4D6;border:1px solid #E9C46A
    <li><div class="h">12 h 00</div><div><b>Déjeuner</b> <span>— restaurant Un Des Sens</span></div></li>
    <li><div class="h">14 h – 16 h</div><div><b>Réunion annuelle de clôture</b> <span>— Un Des Sens</span></div></li>
    <li><div class="h">16 h – 18 h</div><div><b>Installation à l'hôtel Eklo</b> <span>— on pose les valises</span></div><svg class="pic l" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><use href="#d-caravane"/></svg></li>
-   <li><div class="h">18 h 00</div><div><b>Accueil musical</b> <span>— Tonito Gypsy et son fils, close-up</span><br><span>Dress code pour les volontaires : mode voyageur (chemise, gilet, pantalon ou jupe longue, chapeau ou foulard) — aucune obligation</span></div><img class="mini" src="img/go/tonito-mini.jpg" alt="" width="40" height="40"></li>
-   <li><div class="h">18 h 45</div><div><b>Cocktail dînatoire</b> <span>et DJ — Un Des Sens</span></div></li>
+   <li><div class="h">18 h 45</div><div><b>Accueil musical</b> <span>— Tonito Gypsy et son fils, close-up</span><br><span>Dress code pour les volontaires : mode voyageur (chemise, gilet, pantalon ou jupe longue, chapeau ou foulard) — aucune obligation</span></div><img class="mini" src="img/go/tonito-mini.jpg" alt="" width="40" height="40"></li>
+   <li><div class="h">19 h 00</div><div><b>Cocktail dînatoire</b> <span>et DJ — Un Des Sens</span></div></li>
    <li class="fort"><div class="h">19 h 00</div><div><b>Animation fléchettes avec Kevin et Brandon</b> <span>— par équipes de site</span><br><span><a class="lien-insc" href="#inscrits">Je m'inscris au concours</a> · <span class="nb-inscrits"></span></span></div><img class="mini" src="img/go/animateurs-duo-mini.jpg" alt="" width="40" height="40"></li>
    <li><div class="h">20 h 00</div><div><b>Prises de parole</b> <span>et mises à l'honneur, départ en retraite de Patrick G.</span></div></li>
    <li><div class="h">20 h 45</div><div><b>Spectacle de magie</b> <span>— Magic Hiro</span></div><img class="mini" src="img/go/magicien-mini.jpg" alt="" width="40" height="40"></li>
@@ -888,7 +888,7 @@ const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pie
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261205-191156';
+ const VERSION='20261216-204109';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
