@@ -306,6 +306,14 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 .dress .libre{margin:16px 0 0;font-weight:600;color:var(--terre)}
 @media(max-width:700px){.dress{grid-template-columns:1fr;text-align:center}.dress figure{max-width:260px;margin:0 auto}.dress .et{justify-content:center}.dress-cols svg{margin:0 auto 6px}}
 @media(max-width:420px){.dress-cols{grid-template-columns:1fr}}
+/* annonce de la mascotte de la soirée (bandeau « attention » en tête d'accueil) */
+.alerte.masc{background:#2A1712;padding:26px 18px 24px}
+.alerte.masc .alerte-txt{max-width:760px}
+.alerte.masc .bebe{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #F5C02C;flex:none;box-shadow:0 0 0 4px rgba(245,192,44,.25)}
+.alerte.masc .alerte-txt strong{display:block;font-size:18px;margin-bottom:2px}
+@media(max-width:600px){.alerte.masc .bebe{width:54px;height:54px}.alerte.masc .alerte-txt strong{font-size:16.5px}}
+.mascotte.andrea{margin-top:40px}.mascotte.andrea .cadre-bois{transform:rotate(2deg)}
+.mascotte.andrea.flash{animation:flash 1.8s ease-out;border-radius:18px}
 /* annonce clignotante du dress code (bandeau « attention ») */
 .alerte{position:relative;display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap;width:100%;margin:0;border:0;padding:30px 18px 24px;background:#1B1512;color:#FFF3D6;font:inherit;line-height:1.4;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none}
 .alerte:after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(-45deg,#F5C02C 0 14px,#1B1512 14px 28px)}
@@ -532,6 +540,11 @@ html.prive .note-prive{display:block;background:#FFF4D6;border:1px solid #E9C46A
 <audio id="audio" preload="none"></audio>
 
 <section class="vue" id="v-accueil">
+ <button type="button" class="alerte masc" id="alerteMasc">
+  <span class="alerte-tete"><svg class="tri" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#d-attention"/></svg><b>Mascotte de la soirée</b><svg class="tri d" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#d-attention"/></svg></span>
+  <img class="bebe" src="img/go/andrea-mini.jpg" alt="" width="160" height="160">
+  <span class="alerte-txt"><strong>La mascotte de la soirée sera le petit Andrea</strong>le plus jeune des voyageurs, le plus dynamique. Ravi de l'avoir parmi nous. <span class="alerte-btn">Le découvrir</span></span>
+ </button>
  <button type="button" class="alerte" id="alerte">
   <span class="alerte-tete"><svg class="tri" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#d-attention"/></svg><b>Dress code</b><svg class="tri d" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#d-attention"/></svg></span>
   <span class="alerte-txt"><strong><span class="long">Soirée du jeudi 17 : mode voyageur</span><span class="court">Mode voyageur</span></strong> pour les volontaires — aucune obligation <span class="alerte-btn">Voir les tenues</span></span>
@@ -620,6 +633,10 @@ html.prive .note-prive{display:block;background:#FFF4D6;border:1px solid #E9C46A
    <div class="champion"><svg class="cible" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#d-cible"/></svg><div class="champ-texte"><span class="et">Avec l'un des plus grands champions de fléchettes</span><div class="duo-noms"><div><h3>Kevin Maronne</h3><p class="palmares">Champion de fléchettes et de pétanque</p><blockquote>« Mon ami voyageur »</blockquote></div><div><h3>Brandon Falck</h3><p class="palmares">Coach et champion de pétanque</p><blockquote>« Mon ami et coach »</blockquote></div></div><cite>Henri P.</cite></div><svg class="laur" viewBox="0 0 64 28" aria-hidden="true" focusable="false"><use href="#d-laurier"/></svg></div>
    <a class="joueurs" href="#inscrits"><span class="pile" id="aPile"></span><b id="aTexte">Concours de fléchettes : les inscriptions sont ouvertes</b><span class="btn petit" id="aBouton">Je m'inscris</span></a>
    <p class="suite"><a class="btn" href="#programme">Tout le programme</a> <a class="btn sec" href="#jeux">Je m'échauffe aux fléchettes</a></p>
+   <div class="mascotte andrea" id="andrea">
+    <figure class="cadre-bois"><img src="img/go/andrea.jpg" alt="Le petit Andrea en tenue de voyageur, chapeau à plume rouge, fléchettes en main, devant les roulottes" width="720" height="720"></figure>
+    <div><span class="et">Mascotte de la soirée</span><h3>Le petit Andrea, le plus jeune des voyageurs</h3><p>La mascotte de la soirée sera le petit Andrea, le plus jeune des voyageurs, le plus dynamique. Ravi de l'avoir parmi nous.</p></div>
+   </div>
    <div class="mascotte">
     <figure class="cadre-bois"><img src="img/go/mascotte.jpg" alt="La mascotte de Pont-du-Château, petit chien au bandana rouge, devant les roulottes de L'Évasion" width="720" height="720"></figure>
     <div><span class="et">Pont-du-Château</span><h3>Voici TST-K WAY, la mascotte de Pont-du-Château</h3><p>Foulard noué, regard d'aventurier : elle a déjà pris la route de l'évasion. Les équipes de Pont-du-Château vous la présenteront… peut-être.</p></div>
@@ -888,7 +905,7 @@ const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pie
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261216-204109';
+ const VERSION='20261217-064119';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
@@ -907,6 +924,8 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  history.replaceState(null,'',location.pathname+location.search+'#'+depart);
  addEventListener('pageshow',e=>{if(e.persisted){if(location.hash!=='#accueil')location.hash='#accueil';scrollTo(0,0)}});
  addEventListener('hashchange',montrer);montrer();scrollTo(0,0);
+ // annonce de la mascotte : un clic mène à la carte d'Andrea
+ document.getElementById('alerteMasc').onclick=()=>{const d=document.getElementById('andrea');d.scrollIntoView({behavior:calme?'auto':'smooth',block:'center'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')};
  // annonce du dress code : un clic mène à l'encadré des tenues, qui s'illumine un instant
  document.getElementById('alerte').onclick=()=>{const d=document.getElementById('dresscode');d.scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')};
  const cible=new Date('2026-12-17T12:00:00+01:00').getTime(),rb=document.getElementById('rebours');
@@ -1383,8 +1402,12 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  document.getElementById('gCsv').onclick=()=>{if(!GES)return;const jour=d=>{const x=new Date(d);return x.toLocaleDateString('fr-FR')+' '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
   const L=[['Prénom','Initiale','Site','Fonction','Fléchettes','Inscrit le','Portrait','Portrait reçu le','Souvenirs']];
   GES.invites.forEach(i=>{const x=parCle(i.qui);if(!x)return;L.push([x.p,x.i,x.s,x.t||'',i.fleches?'Inscrit':'Non inscrit',i.fleches?jour(i.fleches):'',i.photo?'Envoyé par l\'invité':(PHOTOS0[i.qui]?'Photo d\'origine':'À venir'),i.photo?jour(i.photo.date):'',i.souvenirs||0])});
-  const a=cree('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-  a.download='EVASION2026_invites_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+  const texte='\ufeff'+L.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),nom='EVASION2026_invites_'+new Date().toISOString().slice(0,10)+'.csv';
+  const repli=()=>{const a=cree('a');a.href=URL.createObjectURL(new Blob([texte],{type:'text/csv;charset=utf-8'}));a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+  const C=window.claude;if(!C||!C.use){repli();return}
+  C.use('downloads').then(dl=>{if(!dl){bulle('Téléchargement indisponible ici : ouvrez le site dans un navigateur.');return}
+   return dl.save({filename:nom,data:texte}).then(()=>bulle('Liste des invités téléchargée.'),e=>{const c=e&&e.code;
+    if(c==='declined')return;bulle(c==='rate_limited'?'Un téléchargement est déjà en cours : réessayez dans un instant.':c==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier : ouvrez le site dans un navigateur ou sur un ordinateur.':'Téléchargement impossible sur cet appareil.')})})};
  function insVue(){if(location.hash!=='#inscrits')return;if(iQui.value!==qui.value)iQui.value=qui.value;insEtat();rafraichir();if(CLE)gesCharge();else gesDessine()}
  addEventListener('hashchange',insVue);
  setInterval(()=>{if(location.hash==='#inscrits'&&!document.hidden)rafraichir()},60000);
