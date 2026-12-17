@@ -264,6 +264,15 @@ body.fete .amp:before,body.fete .amp:after{animation-duration:.5s}
 .go-haut figcaption span{display:block;margin:6px auto 4px;max-width:420px;font:italic 500 15px/1.45 'Playfair Display',Georgia,serif}
 .go-haut figcaption i{font-family:'Pacifico',cursive;font-style:normal;font-size:17px;color:#FFE6A8}
 @media(max-width:860px){.haut{grid-template-columns:1fr;gap:26px}.go-haut{max-width:440px;margin:0 auto;width:100%}.go-haut .cadre-lum{padding:16px}}
+/* téléchargements, dates et album du photographe */
+.vignette .postee{display:block;font-size:12px;margin-top:2px}
+.tele{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 20px}
+.tele[hidden]{display:none}
+.tele .aide{margin:0}
+#loupeNom .lien{display:block;margin:6px auto 0}
+.photographe{margin:0 0 34px}
+.photographe h3,.titre-gal{font:700 clamp(22px,2.6vw,30px)/1.2 'Playfair Display',Georgia,serif;color:var(--nuit);margin:0 0 8px}
+.photographe .unlieu{margin:0}
 /* souvenirs */
 .depot{background:#fff;border:1px solid #EADBBB;border-radius:20px;padding:22px;margin-bottom:28px;max-width:760px}
 .depot h3{margin:0 0 6px;color:var(--nuit);font-size:21px}
@@ -758,6 +767,7 @@ html.prive .note-prive{display:block;background:#FFF4D6;border:1px solid #E9C46A
   <p class="chapo">Celles et ceux qui ont répondu présent. Pas encore de photo ? Créez votre portrait de voyageur dans l'onglet « Mon portrait ».</p></div><svg class="scene" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M150 122a66 66 0 0 1 132 0z" fill="#E9A23B" opacity=".22"/><use href="#d-roulotte" x="2" y="59" width="96" height="64.0"/><use href="#d-guitare" x="98" y="48" width="82" height="82"/><use href="#d-chapeau" x="180" y="60" width="74" height="74"/><use href="#d-flechette" x="264" y="84" width="42" height="42"/><path d="M6 122.6h308" stroke="#C9B48A" stroke-width="1.4" stroke-linecap="round"/></svg></div>
   <div id="honneurBloc" style="display:none;margin-bottom:34px"><h3 style="font-family:Pacifico,cursive;font-weight:400;font-size:28px;color:var(--terre);margin:0 0 14px">Nos invités de marque</h3><div class="trombi" id="honneur"></div></div>
   <div class="filtres" id="filtres"></div>
+  <div class="tele" id="tTele" hidden><button class="btn petit" type="button" id="tZip">Télécharger tous les portraits</button><p class="aide" id="tZipNote" aria-live="polite">Un seul fichier ZIP, avec la dernière photo de chacun et sa date.</p></div>
   <div class="trombi" id="trombi"></div>
  </div>
 </section>
@@ -859,12 +869,20 @@ html.prive .note-prive{display:block;background:#FFF4D6;border:1px solid #E9C46A
    <button class="btn" type="button" id="sEnvoyer" disabled>Envoyer</button>
    <div class="retour" id="sRetour" aria-live="polite"></div>
   </div>
+  <div class="photographe" id="photographe">
+   <h3>Les photos du photographe</h3>
+   <p class="unlieu" id="phVide">Elles seront mises en ligne ici dès que le photographe nous les aura remises. Chacun pourra alors télécharger les siennes.</p>
+   <div class="tele" id="phTele" hidden><button class="btn petit" type="button" id="phZip">Tout télécharger</button><p class="aide" id="phNote" aria-live="polite"></p></div>
+   <div class="galerie" id="phGalerie"></div>
+  </div>
+  <h3 class="titre-gal">Vos photos et vidéos</h3>
   <div class="orga-souv" id="sOrga" hidden>
    <p><b>Organisateur.</b> Vous choisissez ce qui s'affiche dans cette galerie : « Retirer du site » enlève une photo ou une vidéo (vous pouvez la remettre), « Supprimer » l'efface.</p>
    <div class="filtres" id="sOrgaVues"><button type="button" class="on" data-v="site">Sur le site · <i>0</i></button><button type="button" data-v="retire">Retirées · <i>0</i></button></div>
   </div>
   <p class="g-note" id="sOrgaNote" aria-live="polite"></p>
   <div class="filtres" id="sFiltres"><button type="button" class="on" data-f="tout">Tout</button><button type="button" data-f="image">Photos</button><button type="button" data-f="video">Vidéos</button></div>
+  <div class="tele" id="sTele" hidden><button class="btn petit" type="button" id="sZip">Télécharger toutes les photos</button><p class="aide" id="sZipNote" aria-live="polite"></p></div>
   <p class="aide" id="sVide">Aucun souvenir pour l'instant : la galerie se remplira pendant et après la soirée du 17 décembre.</p>
   <div class="galerie" id="galerie"></div>
  </div>
@@ -902,10 +920,17 @@ function plusPose(l){const lieux=['Cachan','Dardilly','Pont-du-Château','Direct
  (Array.isArray(l)?l:[]).forEach(x=>{if(x&&typeof x.p==='string'&&typeof x.i==='string'&&/^[\p{L}' -]{2,40}$/u.test(x.p)&&/^\p{L}{1,3}$/u.test(x.i)&&!PRESENTS.some(y=>y.p===x.p&&y.i===x.i))PRESENTS.push({p:x.p,i:x.i,s:lieux.includes(x.s)?x.s:'Invité',plus:true})})}
 try{const c=localStorage.getItem('sem26plus');if(c){plusPose(JSON.parse(c));plusSig=c}}catch(_){}
 const PHOTOS={"Arnaud|B": "img/trombi/arnaud-b.jpg", "Pieric|R": "img/trombi/pieric-r.jpg", "Pascal|H": "img/trombi/pascal-h.jpg", "Henri|P": "img/trombi/henri-p.jpg", "Christophe|L": "img/trombi/christophe-l.jpg", "Abdel|A": "img/trombi/abdel-a.jpg", "Arik|E": "img/trombi/arik-e.jpg", "Aurélie|S": "img/trombi/aurelie-s.jpg", "Benoit|V": "img/trombi/benoit-v.jpg", "Céline|H": "img/trombi/celine-h.jpg", "Chris|F": "img/trombi/chris-f.jpg", "Christophe|D": "img/trombi/christophe-d.jpg", "Jacques|B": "img/trombi/jacques-b.jpg", "Daniela|V": "img/trombi/daniela-v.jpg", "David|G": "img/trombi/david-g.jpg", "Emeline|V": "img/trombi/emeline-v.jpg", "Esteban|G": "img/trombi/esteban-g.jpg", "Eva|F": "img/trombi/eva-f.jpg", "Fayçal|M": "img/trombi/faycal-m.jpg", "François|V": "img/trombi/francois-v.jpg", "Cyril|F": "img/trombi/cyril-f.jpg", "Guillaume|D": "img/trombi/guillaume-d.jpg", "Hervé|L": "img/trombi/herve-l.jpg", "Yannick|G": "img/trombi/yannick-g.jpg", "Jean-Baptiste|B": "img/trombi/jean-baptiste-b.jpg", "Jean-Philippe|C": "img/trombi/jean-philippe-c.jpg", "Lucas|R": "img/trombi/lucas-r.jpg?v=20261205", "Ludovic|G": "img/trombi/ludovic-g.jpg", "Mathilde|B": "img/trombi/mathilde-b.jpg", "Maxime|M": "img/trombi/maxime-m.jpg", "Frédéric|B": "img/trombi/frederic-b.jpg", "Muriel|B": "img/trombi/muriel-b.jpg", "Patrick|G": "img/trombi/patrick-g.jpg", "Pauline|M": "img/trombi/pauline-m.jpg", "Quentin|R": "img/trombi/quentin-r.jpg", "Sylviane|H": "img/trombi/sylviane-h.jpg", "Taïeb|A": "img/trombi/taieb-a.jpg", "Vijitha|C": "img/trombi/vijitha-c.jpg", "Hiro|M": "img/trombi/hiro-m.jpg", "Tonito|G": "img/trombi/tonito-g.jpg", "Brandon|F": "img/trombi/brandon-f.jpg", "Sonia|D": "img/trombi/sonia-d.jpg", "Hervé|J": "img/trombi/herve-j.jpg"};
+// date d'envoi des portraits, par identifiant de photo : une photo remplacée n'hérite donc jamais de la date de l'ancienne.
+// Le service ne donne que les quatre derniers envois ; les précédents viennent du relevé automatique.
+const DATES={"15bmbaxBrS-4canms9ZHkljAgDpt5IprR": "2026-12-01T10:38:03.708Z", "1m_Uln8V8rbTfu5ZBIy_ERrR6q_KfmwVD": "2026-12-01T10:40:05.514Z", "1RcEV7Q4NwvqYnESgb9mvo2ZvtfJUdqB_": "2026-12-01T16:40:50.746Z", "163iy2qGIcdF330-kx7DjJA5y61dTRijj": "2026-12-01T20:58:49.806Z", "1HOWqkgOXd68RZWqb5SBcEfkYXVYhXM7J": "2026-12-02T09:13:36.030Z", "1o25GPFYaYFlY3gwu5LFCnvV238Je1ssN": "2026-12-02T14:23:52.903Z", "1zCFleU8fStPaiSXzVAIfEsfiZoK_K3T_": "2026-12-02T17:06:42.548Z", "1V1MX-E86qY9ovkqlGQDQ6Vh-ZllxptNK": "2026-12-03T14:35:22.496Z", "1G3E1L9chtSyjS-OVx83rH3VVHgDZqHgU": "2026-12-03T15:22:11.369Z", "1teuLlD7TK6QzbS0FCPnyjL-migkZEif2": "2026-12-04T12:15:37.339Z", "1LjS_1RwbutEn5QKG67t7HBJ1zz_goqEz": "2026-12-04T13:10:59.641Z", "1iKH38x-jKXWH1H94qAtJflS2EaAuEphd": "2026-12-08T07:00:30.537Z", "1QO7PXrCMBNMC3k_ruODcmgVRB67VMfD8": "2026-12-09T09:20:09.214Z", "1E96QL4_L0rutoEE2iaHVNq-ZDyyR0v0Z": "2026-12-09T16:34:20.663Z", "1BVe8pvoKs3zrMNH666dq2nIrHCYyqges": "2026-12-11T13:54:57.517Z", "1Njr5aq3UE7tbZZje32hGWU-L4OirD-_y": "2026-12-13T16:42:20.316Z", "1FF-WVWsclhaUkNTazIZ9BWBSzrlgZLv8": "2026-12-15T08:56:21.272Z", "1k1hln7Q6hO4Hi5E7rpCuIYlX35gShy6M": "2026-12-15T15:00:32.997Z", "1KrCDaRVl7NmCOpUWe-7_jRt25DCIJMiy": "2026-12-16T13:18:48.028Z", "1bkKYdlz0NWvIIIyT-D2BQ7HjUiqqY7Wn": "2026-12-16T13:19:12.116Z", "1KPHfAq2SJQHEQx9VVsoRADTobii4QyXp": "2026-12-16T13:24:15.398Z", "19U3GF4IPFAvAmhx8Q7obdeZ1HmAcwXFE": "2026-12-17T09:05:06.968Z"};
+const DATES_DIRECT={};
+const idPhoto=u=>(/^https:\/\/lh3\.googleusercontent\.com\/d\/([\w-]+)$/.exec(u||'')||[])[1]||'';
+const dateDe=k=>DATES_DIRECT[k]||DATES[idPhoto(PHOTOS[k])]||'';
+const dateLisible=(d,mois)=>{const x=new Date(d);return isNaN(x)?'':(x.getDate()===1?'1er ':x.getDate()+' ')+x.toLocaleDateString('fr-FR',{month:mois||'long',year:'numeric'})};
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261217-064119';
+ const VERSION='20261217-102658';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
@@ -963,7 +988,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  const sites=['Tous','Cachan','Dardilly','Pont-du-Château','Direction','Invité'],fl=document.getElementById('filtres'),tb=document.getElementById('trombi');let filtre='Tous';
  function dessine(){tb.innerHTML='';PRESENTS.filter(x=>filtre==='Tous'||x.s===filtre).sort((a,b)=>nomAff(a).localeCompare(nomAff(b),'fr')).forEach((x,i)=>{
   const k=x.p+'|'+x.i,ph=PHOTOS[k],d=document.createElement('div');d.className='vignette';d.style.setProperty('--r',((i*37)%7-3)+'deg');d.style.setProperty('--i',i);
-  d.innerHTML='<div class="ph">'+(ph?'<img src="'+mini(ph,480)+'" alt="" loading="lazy" decoding="async">':x.p[0]+x.i)+'</div><b>'+nomAff(x)+'</b><small>'+(x.t||x.s)+'</small>'+(ph?'':'<span class="attente">photo à venir</span>');
+  d.innerHTML='<div class="ph">'+(ph?'<img src="'+mini(ph,480)+'" alt="" loading="lazy" decoding="async">':x.p[0]+x.i)+'</div><b>'+nomAff(x)+'</b><small>'+(x.t||x.s)+'</small>'+(ph?(dateDe(k)?'<small class="postee">Postée le '+dateLisible(dateDe(k),'short')+'</small>':''):'<span class="attente">photo à venir</span>');
   if(ph){d.classList.add('zoom');d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','Agrandir le portrait de '+nomAff(x));d.onclick=()=>ouvre(x,ph);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ouvre(x,ph)}}}
   tb.appendChild(d);});}
  sites.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.className=s===filtre?'on':'';b.onclick=()=>{filtre=s;[...fl.children].forEach(c=>c.classList.toggle('on',c===b));dessine()};fl.appendChild(b)});
@@ -1049,7 +1074,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   if(!ENVOI_URL){dit('<b>Aperçu privé :</b> d\'ici, l\'envoi ne peut pas partir. Envoyez votre portrait depuis le site public, onglet « Mon portrait » : '+VERS_PUBLIC+'.');return}
   const bt=document.getElementById('envoyer');bt.disabled=true;dit('Envoi en cours…');
   try{const k=MOI,img=portrait,r=await envoi({action:'photo',qui:k,accord:true,image:img});
-   if(r&&r.ok){PHOTOS[k]=img;dessine();const x=PRESENTS.find(y=>y.p+'|'+y.i===k);if(x&&MOI===k)bienvenue(x);
+   if(r&&r.ok){PHOTOS[k]=img;DATES_DIRECT[k]=new Date().toISOString();dessine();const x=PRESENTS.find(y=>y.p+'|'+y.i===k);if(x&&MOI===k)bienvenue(x);
     dit('<b>Merci !</b> Votre portrait est bien reçu : il rejoint le trombinoscope d\'ici une minute. <a href="#trombinoscope">Voir le trombinoscope</a>');confettis(innerWidth/2,innerHeight/2)}
    else dit(r&&r.erreur==='hors liste'?'Votre nom n\'est pas reconnu par le service : rechargez la page et réessayez, ou '+SECOURS:'Le service n\'a pas pu enregistrer la photo. Réessayez dans une minute, ou '+SECOURS)}
   catch(e){dit('L\'envoi n\'a pas abouti (connexion ?). Réessayez, ou '+SECOURS)}
@@ -1062,7 +1087,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  const PHOTOS0=Object.assign({},PHOTOS);let signature='';
  function applique(d){if(!d||!d.photos)return;plusRecu(d.plus);FLECHES=d.fleches||[];
   const sg=JSON.stringify([d.photos,d.recents]);
-  if(sg!==signature){signature=sg;for(const k in PHOTOS)delete PHOTOS[k];Object.assign(PHOTOS,PHOTOS0,d.photos);dessine();recents(d.recents||[])}
+  if(sg!==signature){signature=sg;for(const k in DATES_DIRECT)delete DATES_DIRECT[k];for(const k in d.ids||{})if(DATES[d.ids[k]])DATES_DIRECT[k]=DATES[d.ids[k]];Object.assign(DATES_DIRECT,d.dates||{});(d.recents||[]).forEach(r=>{if(r.date)DATES_DIRECT[r.qui]=r.date});for(const k in PHOTOS)delete PHOTOS[k];Object.assign(PHOTOS,PHOTOS0,d.photos);dessine();recents(d.recents||[])}
   inscrits();const x=MOI&&PRESENTS.find(y=>y.p+'|'+y.i===MOI);if(x)bienvenue(x)}
  // copie privée : pas de direct ; on affiche le dernier relevé joint à la copie (portraits reçus, inscrits), avec sa date
  let releveLu=null;
@@ -1163,7 +1188,41 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  // agrandir un portrait du trombinoscope (clic, Entrée ou Espace ; Échap pour fermer)
  const loupe=document.getElementById('loupe');let retour=null;
  let retourLoupe=null;
- function ouvre(x,src){{const v=loupe.querySelector('iframe');if(v)v.remove();document.getElementById('loupeImg').hidden=false}const im=document.getElementById('loupeImg'),c=document.getElementById('loupeNom'),m=document.createElement('small');im.src=src;im.alt='Portrait de '+nomAff(x);c.textContent=nomAff(x);m.textContent=x.t||x.s;c.appendChild(m);retour=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
+ // téléchargements : une photo seule, ou un lot réuni dans un fichier ZIP fabriqué sur l'appareil (sans compression : ce sont des JPEG)
+ const TCRC=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+ const crc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=TCRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+ function zip(l){const te=new TextEncoder(),corps=[],index=[];let pos=0,taille=0;
+  l.forEach(f=>{const n=te.encode(f.nom),c=crc(f.data),x=f.date&&!isNaN(new Date(f.date))?new Date(f.date):new Date(),h=x.getHours()<<11|x.getMinutes()<<5|x.getSeconds()>>1,j=(x.getFullYear()-1980)<<9|(x.getMonth()+1)<<5|x.getDate();
+   const a=new DataView(new ArrayBuffer(30));a.setUint32(0,0x04034b50,true);a.setUint16(4,20,true);a.setUint16(6,0x800,true);a.setUint16(10,h,true);a.setUint16(12,j,true);a.setUint32(14,c,true);a.setUint32(18,f.data.length,true);a.setUint32(22,f.data.length,true);a.setUint16(26,n.length,true);
+   const b=new DataView(new ArrayBuffer(46));b.setUint32(0,0x02014b50,true);b.setUint16(4,20,true);b.setUint16(6,20,true);b.setUint16(8,0x800,true);b.setUint16(12,h,true);b.setUint16(14,j,true);b.setUint32(16,c,true);b.setUint32(20,f.data.length,true);b.setUint32(24,f.data.length,true);b.setUint16(28,n.length,true);b.setUint32(42,pos,true);
+   corps.push(a.buffer,n,f.data);index.push(b.buffer,n);pos+=30+n.length+f.data.length;taille+=46+n.length});
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,l.length,true);e.setUint16(10,l.length,true);e.setUint32(12,taille,true);e.setUint32(16,pos,true);
+  return new Blob([...corps,...index,e.buffer],{type:'application/zip'})}
+ // rend '' si le fichier est parti, sinon la phrase à afficher
+ async function enregistre(nom,blob){const C=window.claude;
+  if(C&&C.use){const dl=await C.use('downloads');if(!dl)return 'Téléchargement indisponible ici : ouvrez le site dans un navigateur.';
+   try{await dl.save({filename:nom,data:blob});return ''}catch(e){const c=e&&e.code;return c==='declined'?'Téléchargement annulé.':c==='rate_limited'?'Un téléchargement est déjà en cours : réessayez dans un instant.':'Cette application ne peut pas enregistrer le fichier : ouvrez le site dans un navigateur ou sur un ordinateur.'}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return ''}
+ const pleine=u=>idPhoto(u)?u+'=w2400':u;
+ async function prend(u){const r=await fetch(pleine(u));if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 0;return b}
+ const ext=b=>b.type==='image/png'?'.png':b.type==='image/webp'?'.webp':'.jpg';
+ const jourNom=d=>{const x=new Date(d);return d&&!isNaN(x)?' - '+x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'):''};
+ const nomFic=t=>t.replace(/\./g,'').replace(/[^\p{L}\p{N} _-]/gu,' ').trim();
+ // l : [{url,nom,date}] ; au-delà de 60 photos, le lot est coupé en plusieurs ZIP pour ne pas saturer les téléphones
+ async function telechargeLot(bt,note,titre,l){if(bt.disabled||!l.length)return;bt.disabled=true;const rate=[],lots=Math.ceil(l.length/60);let n=0,msg='';
+  for(let p=0;p<lots&&!msg;p++){const fics=[],pris=new Set();
+   for(const x of l.slice(p*60,p*60+60)){note.textContent='Préparation : photo '+(++n)+' sur '+l.length+'…';
+    try{const b=await prend(x.url),base=nomFic(x.nom)+jourNom(x.date),e=ext(b);let nom=base+e;for(let i=2;pris.has(nom);i++)nom=base+' ('+i+')'+e;pris.add(nom);fics.push({nom:nom,data:new Uint8Array(await b.arrayBuffer()),date:x.date})}catch(_){rate.push(x.nom)}}
+   if(fics.length)msg=await enregistre(titre+(lots>1?'_'+(p+1)+'-sur-'+lots:'')+'.zip',zip(fics));else msg='Les photos n\'ont pas pu être lues. Vérifiez votre connexion et réessayez.'}
+  note.textContent=msg||(l.length-rate.length)+(l.length-rate.length>1?' photos téléchargées':' photo téléchargée')+(lots>1?' en '+lots+' fichiers.':'.')+(rate.length?' Non lues : '+rate.join(', ')+'.':'');bt.disabled=false}
+ function lienTele(u,nom,date){const b=document.createElement('button');b.type='button';b.className='lien';b.textContent='Télécharger cette photo';
+  b.onclick=async()=>{b.disabled=true;b.textContent='Un instant…';let m;try{const f=await prend(u);m=await enregistre(nomFic(nom)+jourNom(date)+ext(f),f)}catch(_){m='Photo non lue : réessayez.'}b.textContent=m||'Photo téléchargée';setTimeout(()=>{b.disabled=false;b.textContent='Télécharger cette photo'},4000)};return b}
+ // trombinoscope : tout télécharger d'un coup, pour les organisateurs (et dans la copie privée)
+ function lotTrombi(){let o=PRIVE;try{o=o||!!CLE}catch(_){}document.getElementById('tTele').hidden=!o}
+ document.getElementById('tZip').onclick=e=>telechargeLot(e.currentTarget,document.getElementById('tZipNote'),'EVASION2026_trombinoscope'+jourNom(Date.now()).replace(' - ','_'),
+  PRESENTS.filter(x=>PHOTOS[x.p+'|'+x.i]).map(x=>{const k=x.p+'|'+x.i;return {url:PHOTOS[k],nom:nomAff(x),date:dateDe(k)}}).sort((a,b)=>a.nom.localeCompare(b.nom,'fr')));
+ addEventListener('hashchange',lotTrombi);setTimeout(lotTrombi,0);
+ function ouvre(x,src){{const v=loupe.querySelector('iframe');if(v)v.remove();document.getElementById('loupeImg').hidden=false}const im=document.getElementById('loupeImg'),c=document.getElementById('loupeNom'),m=document.createElement('small');im.src=src;im.alt='Portrait de '+nomAff(x);c.textContent=nomAff(x);{const k=x.p+'|'+x.i,d=src===PHOTOS[k]?dateDe(k):'';m.textContent=(x.t||x.s)+(d?' · photo postée le '+dateLisible(d):'')}c.appendChild(m);retour=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
  function ferme(){loupe.hidden=true;{const v=loupe.querySelector('iframe');if(v)v.remove()}if(retourLoupe){retourLoupe.focus();retourLoupe=null;return}if(retour&&retour.focus)retour.focus()}
  loupe.addEventListener('click',e=>{if(!e.target.closest('figure'))ferme()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!loupe.hidden)ferme()});
@@ -1224,10 +1283,13 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   function panneau(){const o=orga();pan.hidden=!o;if(!o){vueOrga='site';return}
    const nr=retires().length;[...panVues.children].forEach(b=>{b.classList.toggle('on',b.dataset.v===vueOrga);b.querySelector('i').textContent=b.dataset.v==='site'?LISTE.length:nr})}
   function dessine(){gal.textContent='';panneau();const o=orga(),hors=o&&vueOrga==='retire',l=(hors?retires():LISTE).filter(e=>filtre==='tout'||e.type===filtre);vide.hidden=l.length>0||hors;
+   {const ph=LISTE.filter(e=>e.type!=='video');document.getElementById('sTele').hidden=hors||!ph.length;const b=document.getElementById('sZip'),z=document.getElementById('sZipNote');
+    b.onclick=()=>telechargeLot(b,z,'EVASION2026_souvenirs'+jourNom(Date.now()).replace(' - ','_'),ph.map(e=>({url:e.url,nom:nom(e.qui)||'Invité',date:e.date})));
+    if(!b.disabled&&!/téléchargée/.test(z.textContent))z.textContent=ph.length+(ph.length>1?' photos, réunies':' photo, rangée')+' dans un fichier ZIP. Les vidéos se téléchargent une par une, en les ouvrant.'}
    if(hors&&!l.length){const p=document.createElement('p');p.className='aide';p.textContent='Rien de retiré : tout ce qui a été partagé est sur le site.';gal.appendChild(p)}
    l.forEach(e=>{const f=document.createElement('figure');f.className='souv'+(e.type==='video'?' video':'')+(e.retire?' retiree':'');f.tabIndex=0;f.setAttribute('role','button');
     const im=document.createElement('img');im.loading='lazy';im.alt=(e.type==='video'?'Vidéo':'Photo')+' partagée par '+nom(e.qui);im.src=e.type==='video'&&!PRIVE?'https://drive.google.com/thumbnail?id='+e.id+'&sz=w600':mini(e.url,640);
-    const c=document.createElement('small');c.textContent=nom(e.qui)+(o&&e.date?' · '+quand(e.date):'');f.append(im,c);
+    const c=document.createElement('small');c.textContent=nom(e.qui)+(e.date?' · '+quand(e.date):'');f.append(im,c);
     if(o)f.appendChild(boutons(e));
     const go=()=>voir(e);f.onclick=go;f.onkeydown=ev=>{if(ev.target===f&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();go()}};gal.appendChild(f)})}
   panVues.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;vueOrga=b.dataset.v;dessine()};
@@ -1236,7 +1298,8 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
    const vieux=fig.querySelector('iframe');if(vieux)vieux.remove();
    if(e.type==='video'&&!PRIVE){img.hidden=true;const fr=document.createElement('iframe');fr.src='https://drive.google.com/file/d/'+e.id+'/preview';fr.allow='autoplay';fr.title='Vidéo';fig.insertBefore(fr,cap)}
    else{img.hidden=false;img.src=e.url;img.alt=(e.type==='video'?'Vidéo':'Photo')+' partagée par '+nom(e.qui)}
-   cap.textContent='Partagé par '+nom(e.qui);retourLoupe=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
+   cap.textContent='Partagé par '+nom(e.qui)+(e.date?' '+quand(e.date):'');
+   if(e.type!=='video')cap.appendChild(lienTele(e.url,nom(e.qui),e.date));else if(/^[\w-]{20,}$/.test(e.id||'')){const a=document.createElement('a');a.className='lien';a.href='https://drive.google.com/uc?export=download&id='+e.id;a.target='_blank';a.rel='noopener';a.textContent='Télécharger cette vidéo';cap.appendChild(a)}retourLoupe=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
   function charger(){
    if(PRIVE){releve().then(()=>{if(RELEVE&&Array.isArray(RELEVE.souvenirs)){LISTE=RELEVE.souvenirs;vide.textContent='Aucun souvenir au moment du relevé.';dessine();etat()}});return}
    if(!ENVOI_URL)return;fetch(ENVOI_URL+'?action=souvenirs').then(r=>r.json()).then(d=>{if(d&&d.ok){LISTE=d.souvenirs||[];dessine();etat()}}).catch(()=>{})}
@@ -1276,6 +1339,20 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
     if(orga()){let pret=false;try{pret=!!GES}catch(_){}if(!pret)gesCharge()}}}
   addEventListener('hashchange',vue);vue();setInterval(()=>{if(location.hash==='#souvenirs')charger()},60000);
  })();
+ // album du photographe : les fichiers sont rangés dans le site (img/photographe), la liste est dans img/photographe/liste.json
+ (function(){const g=document.getElementById('phGalerie'),bt=document.getElementById('phZip'),z=document.getElementById('phNote');let lu=false;
+  function album(d){const l=(d&&Array.isArray(d.photos)?d.photos:[]).filter(x=>x&&/^[\w.-]+\.jpg$/.test(x.f)),url=x=>'img/photographe/'+x.f;if(!l.length)return;
+   document.getElementById('phVide').hidden=true;document.getElementById('phTele').hidden=false;
+   z.textContent=l.length+(l.length>1?' photos':' photo')+(d.maj?', mises en ligne le '+dateLisible(d.maj):'')+'. Touchez une photo pour l\'agrandir et la télécharger.';
+   bt.onclick=()=>telechargeLot(bt,z,'EVASION2026_photographe',l.map((x,i)=>({url:url(x),nom:'Evasion '+String(i+1).padStart(3,'0'),date:x.date})));
+   l.forEach((x,i)=>{const f=document.createElement('figure'),im=document.createElement('img'),n='Evasion '+String(i+1).padStart(3,'0');f.className='souv';f.tabIndex=0;f.setAttribute('role','button');
+    im.loading='lazy';im.alt='Photo du photographe n° '+(i+1);if(x.l&&x.h){im.width=x.l;im.height=x.h}im.src='img/photographe/mini/'+x.f;f.appendChild(im);
+    if(x.date){const s=document.createElement('small');s.textContent=dateLisible(x.date);f.appendChild(s)}
+    const go=()=>{const fig=loupe.querySelector('figure'),v=fig.querySelector('iframe'),img=document.getElementById('loupeImg'),cap=document.getElementById('loupeNom');if(v)v.remove();img.hidden=false;img.src=url(x);img.alt=im.alt;
+     cap.textContent='Photo du photographe'+(x.date?' · '+dateLisible(x.date):'');cap.appendChild(lienTele(url(x),n,x.date));retourLoupe=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()};
+    f.onclick=go;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};g.appendChild(f)})}
+  function vue(){if(location.hash!=='#souvenirs'||lu)return;lu=true;fetch('img/photographe/liste.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(album).catch(()=>{lu=false})}
+  addEventListener('hashchange',vue);vue()})();
  // accueil : les 4 derniers à avoir changé leur photo
  function recents(l){const z=document.getElementById('recentsListe');z.textContent='';
   l.slice(0,4).forEach(r=>{const x=PRESENTS.find(y=>y.p+'|'+y.i===r.qui);if(!x)return;const f=document.createElement('figure'),im=document.createElement('img'),b=document.createElement('b'),m=document.createElement('small');
