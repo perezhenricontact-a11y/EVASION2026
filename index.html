@@ -930,7 +930,7 @@ const dateLisible=(d,mois)=>{const x=new Date(d);return isNaN(x)?'':(x.getDate()
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261217-102658';
+ const VERSION='20261217-103407';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
@@ -1231,6 +1231,8 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
  (function(){
   const MAXP=10,MAXV=2,MAXMO=20,sel=document.getElementById('sQui'),fic=document.getElementById('sFic'),acc=document.getElementById('sAccord'),bt=document.getElementById('sEnvoyer'),ret=document.getElementById('sRetour'),reste=document.getElementById('sReste'),gal=document.getElementById('galerie'),vide=document.getElementById('sVide'),
    zone=document.getElementById('sZone'),att=document.getElementById('sAttente'),pan=document.getElementById('sOrga'),panNote=document.getElementById('sOrgaNote'),panVues=document.getElementById('sOrgaVues');
+  // doublons retirés de la galerie à la demande d'Henri (identifiants des fichiers)
+  const DOUBLONS=['1jiKzSuDHkBfC3fhdavKJZeamG5i737_o'],sansDoublon=l=>l.filter(e=>!DOUBLONS.includes(e.id));
   let LISTE=[],filtre='tout',charge=false,AT=[],envoiEnCours=false,vueOrga='site';
   optionsNoms(sel);
   if(MOI)sel.value=MOI;
@@ -1301,8 +1303,8 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
    cap.textContent='Partagé par '+nom(e.qui)+(e.date?' '+quand(e.date):'');
    if(e.type!=='video')cap.appendChild(lienTele(e.url,nom(e.qui),e.date));else if(/^[\w-]{20,}$/.test(e.id||'')){const a=document.createElement('a');a.className='lien';a.href='https://drive.google.com/uc?export=download&id='+e.id;a.target='_blank';a.rel='noopener';a.textContent='Télécharger cette vidéo';cap.appendChild(a)}retourLoupe=document.activeElement;loupe.hidden=false;document.getElementById('loupeFermer').focus()}
   function charger(){
-   if(PRIVE){releve().then(()=>{if(RELEVE&&Array.isArray(RELEVE.souvenirs)){LISTE=RELEVE.souvenirs;vide.textContent='Aucun souvenir au moment du relevé.';dessine();etat()}});return}
-   if(!ENVOI_URL)return;fetch(ENVOI_URL+'?action=souvenirs').then(r=>r.json()).then(d=>{if(d&&d.ok){LISTE=d.souvenirs||[];dessine();etat()}}).catch(()=>{})}
+   if(PRIVE){releve().then(()=>{if(RELEVE&&Array.isArray(RELEVE.souvenirs)){LISTE=sansDoublon(RELEVE.souvenirs);vide.textContent='Aucun souvenir au moment du relevé.';dessine();etat()}});return}
+   if(!ENVOI_URL)return;fetch(ENVOI_URL+'?action=souvenirs').then(r=>r.json()).then(d=>{if(d&&d.ok){LISTE=sansDoublon(d.souvenirs||[]);dessine();etat()}}).catch(()=>{})}
   const lit=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
   const typeVideo=(d,f)=>/^data:video\//.test(d)?d:d.replace(/^data:[^;,]*/,'data:video/'+({mov:'quicktime',webm:'webm','3gp':'3gpp'}[(f.name.match(/\.(\w+)$/)||['',''])[1].toLowerCase()]||'mp4'));
   function allege(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();
