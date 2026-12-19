@@ -522,6 +522,7 @@ html.prive .note-prive{display:block;background:#FFF4D6;border:1px solid #E9C46A
 </defs></svg>
 
 <div id="apercuPrive" role="note"><b>Aperçu privé dans Claude</b><span id="apercuDate"></span>. D'ici, rien ne peut être envoyé : pour envoyer un portrait ou des photos, s'inscrire et suivre les nouveautés, <a href="https://perezhenricontact-a11y.github.io/EVASION2026/" target="_blank" rel="noopener">ouvrez le site public ↗</a></div>
+<a id="aValider" href="#souvenirs" hidden style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#C0392B;color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);text-decoration:none;font-size:17px;max-width:92vw;text-align:center">📸 <span id="aValiderTxt"></span> — cliquez ici pour valider</a>
 <div id="porte" hidden>
  <div class="porte-carte" role="dialog" aria-modal="true" aria-labelledby="porteTitre">
   <img class="porte-logo" src="img/logo.png" alt="FORMAPELEC">
@@ -944,7 +945,7 @@ const dateLisible=(d,mois)=>{const x=new Date(d);return isNaN(x)?'':(x.getDate()
 const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'}
 (function(){
  // mise à jour automatique : le navigateur garde la page en mémoire une dizaine de minutes ; si une version plus récente est en ligne, on la recharge
- const VERSION='20261217-110328';
+ const VERSION='20261219-105226';
  function verifie(){if(!/\.github\.io$/.test(location.hostname))return;
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
    if(t&&t!==VERSION&&new URLSearchParams(location.search).get('v')!==t){try{if(location.hash==='#inscrits')sessionStorage.setItem('sem26depart','inscrits')}catch(_){}location.replace(location.pathname+'?v='+encodeURIComponent(t)+'#accueil')}}).catch(()=>{})}
@@ -1313,7 +1314,9 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
      if(op==='retirerSouvenir')LISTE=LISTE.filter(x=>x.id!==e.id);
      dessine();etat();charger()}
     else{panNote.textContent=r?(r.erreur==='cle'?'Votre lien d\'organisateur n\'est plus valable sur cet appareil : redemandez-le en bas de l\'onglet « Inscription concours de fléchettes ».':GERR[r.erreur]||'Cette action a été refusée.'):'Connexion impossible pour le moment. Réessayez dans un instant.';dessine()}})}
-  function panneau(){const o=orga();pan.hidden=!o;if(!o){vueOrga='site';return}
+  function panneau(){const o=orga();pan.hidden=!o;{const av=document.getElementById('aValider'),n0=o?parStatut('attente').length:0;av.hidden=!n0;
+    if(n0){document.getElementById('aValiderTxt').textContent=n0+(n0>1?' photos ou vidéos attendent':' photo ou vidéo attend')+' votre accord';av.onclick=()=>{vueOrga='attente';setTimeout(()=>{dessine();pan.scrollIntoView({behavior:'smooth',block:'start'})},60)}}}
+   if(!o){vueOrga='site';return}
    const na=parStatut('attente').length,nr=retires().length;if(na&&!vuAttente){vuAttente=true;vueOrga='attente'}
    [...panVues.children].forEach(b=>{b.classList.toggle('on',b.dataset.v===vueOrga);b.querySelector('i').textContent=b.dataset.v==='site'?LISTE.length:b.dataset.v==='attente'?na:nr});
    document.getElementById('sTout').hidden=vueOrga!=='attente'||na<2;
@@ -1330,7 +1333,7 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
     if(o)f.appendChild(e.attente?boutonsAttente(e):boutons(e));
     const go=()=>voir(e);f.onclick=go;f.onkeydown=ev=>{if(ev.target===f&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();go()}};gal.appendChild(f)})}
   panVues.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;vueOrga=b.dataset.v;dessine()};
-  majOrga=()=>{if(location.hash==='#souvenirs')dessine()};
+  majOrga=()=>{if(location.hash==='#souvenirs')dessine();else panneau()};
   function voir(e){const fig=loupe.querySelector('figure'),img=document.getElementById('loupeImg'),cap=document.getElementById('loupeNom');
    const vieux=fig.querySelector('iframe');if(vieux)vieux.remove();
    if(e.type==='video'&&!PRIVE){img.hidden=true;const fr=document.createElement('iframe');fr.src='https://drive.google.com/file/d/'+e.id+'/preview';fr.allow='autoplay';fr.title='Vidéo';fig.insertBefore(fr,cap)}
@@ -1375,6 +1378,8 @@ const HONNEUR=[]; // {nom:'Prénom N.', titre:'…', photo:'img/honneur/xxx.jpg'
   function vue(){if(location.hash==='#souvenirs'){if(MOI&&!sel.value)sel.value=MOI;etat();if(!charge){charge=true;charger()}
     if(orga()){let pret=false;try{pret=!!GES}catch(_){}if(!pret)gesCharge()}}}
   addEventListener('hashchange',vue);vue();setInterval(()=>{if(location.hash==='#souvenirs'){charger();if(orga()&&!document.hidden&&!pan.contains(document.activeElement))gesCharge()}},60000);
+  // organisateur : dès l'ouverture, vérifier s'il y a des envois à valider (bouton rouge en bas de l'écran)
+  if(orga())setTimeout(()=>{let pret=false;try{pret=!!GES}catch(_){}if(!pret)gesCharge()},1500);
  })();
  // album du photographe : les fichiers sont rangés dans le site (img/photographe), la liste est dans img/photographe/liste.json
  (function(){const g=document.getElementById('phGalerie'),bt=document.getElementById('phZip'),z=document.getElementById('phNote');let lu=false;
